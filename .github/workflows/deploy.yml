@@ -31,7 +31,7 @@ env:
 
 jobs:
   deploy:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       ENVIRONMENT: ${{ github.event_name == 'push' && 'production' || 'preview' }}
       PROD_FLAG: ${{ github.event_name == 'push' && '--prod' || '' }}
@@ -55,7 +55,7 @@ jobs:
           PROD: ${{ github.event_name == 'push' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
-      - uses: actions/checkout@v4.4.0
+      - uses: actions/checkout@v7.0.1
 
       # Node.js and pnpm come from Vite+, as package.json pins them. vercel
       # build runs the project's install itself, so pnpm only has to be on
