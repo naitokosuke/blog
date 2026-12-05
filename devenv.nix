@@ -1,11 +1,6 @@
 { pkgs, lib, config, inputs, ... }:
 
 {
+  # Node.js and pnpm are managed by Vite+ (package.json#devEngines)
   packages = [ pkgs.git ];
-
-  languages.javascript = {
-    enable = true;
-    package = pkgs.nodejs_26;
-    pnpm.enable = true;
-  };
 }
