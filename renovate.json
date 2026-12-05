@@ -1,0 +1,8 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>naitokosuke/renovate-config",
+    "github>naitokosuke/renovate-config:groupVitePlus",
+    "github>naitokosuke/renovate-config:groupVize"
+  ]
+}
