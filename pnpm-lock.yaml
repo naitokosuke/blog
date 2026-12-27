@@ -271,8 +271,8 @@ importers:
         specifier: ^11.1.2
         version: 11.1.2
       secretlint:
-        specifier: ^14.1.0
-        version: 14.1.0(supports-color@10.2.2)
+        specifier: ^15.2.0
+        version: 15.3.0(supports-color@10.2.2)
       typescript-native:
         specifier: npm:typescript@7.1.2
         version: typescript@7.1.2
@@ -2310,45 +2310,45 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@secretlint/config-creator@14.1.0':
-    resolution: {integrity: sha512-DezNURfraoE3YmTBsuQ6em2m/535LLAto2aOmxlbjh2fQJxlgYEhgX//Tj4Pk3vUv2piUWhBT+E5yKhs+FcuIw==}
-    engines: {node: '>=22.0.0'}
+  '@secretlint/config-creator@15.3.0':
+    resolution: {integrity: sha512-luqoTNRHfTt1PF/WikUZdw90v+3WkQYqWU0UDvadxqk2rYJKLdsno4uK0/hTIHklWzuqT2zmSdAJ7LZsvxwBzg==}
+    engines: {node: '>=22.18.0'}
 
-  '@secretlint/config-loader@14.1.0':
-    resolution: {integrity: sha512-vlLI99gcvd6mqRovXrqqBvLp6PU5FoDNt5v5H1ctW+henXvys7dkLOvLFNwxJj0s5Hg7FgwB2zL7Yw6RKvabIg==}
-    engines: {node: '>=22.0.0'}
+  '@secretlint/config-loader@15.3.0':
+    resolution: {integrity: sha512-0JKmbhV6qPoPmSfdxZ9tnM1gxeCMn1WVzD9h3V8smgVRrjFTMKjYjlU8QMb9WORLJP5uTfSz11UVyeOqlQUrOA==}
+    engines: {node: '>=22.18.0'}
 
-  '@secretlint/core@14.1.0':
-    resolution: {integrity: sha512-K5fi9/LdFKL9M/sldhIGRUKZrhRWOTO/ARSqgjFzmQS+PX4yI4Is3jZzm+wpQXZZxr/5C9EnOtrNV0QartbEvg==}
-    engines: {node: '>=22.0.0'}
+  '@secretlint/core@15.3.0':
+    resolution: {integrity: sha512-xx1atLh/h9/2O7NCx/Emoi4f8yKJFQjB94n/mP7dRCkb6PVibeMUWWcTX5cD/DOizQp68Td5KW9eQrHxOC/9dQ==}
+    engines: {node: '>=22.18.0'}
 
-  '@secretlint/formatter@14.1.0':
-    resolution: {integrity: sha512-kIxSy5LOpbilbo2KvEJE7Gm8QwGV6l6SJrU52uviM6Hsl5ibKcg85fP3QDILokIfCeFcFf1TZmR9OASo+ZnkwQ==}
-    engines: {node: '>=22.0.0'}
+  '@secretlint/formatter@15.3.0':
+    resolution: {integrity: sha512-X/Ea3rXmFlO97tZMxC4z5EIMPgh5CR7fis1JsJ4sQZOzmjj53mTVjq5kz4SzNynn12vjqecrg2qv1AvppDbiKw==}
+    engines: {node: '>=22.18.0'}
 
-  '@secretlint/node@14.1.0':
-    resolution: {integrity: sha512-icQIvH6qTwM6ETqBgcvCrbTiglsD64VhXKfNx3cgRCNpx/arM3pDPVQHS1HpP+zY3/P0XDIIBzpxnCg0B7XikA==}
-    engines: {node: '>=22.0.0'}
+  '@secretlint/node@15.3.0':
+    resolution: {integrity: sha512-Czkvg0oZw+GpmBtkNVaHMGYUnCumtfO1OCTtMD1J7zhjD71YVWM4Kj4MeabfuvJCOp/7vuF4w8U9HJvfGg3m+A==}
+    engines: {node: '>=22.18.0'}
 
-  '@secretlint/profiler@14.1.0':
-    resolution: {integrity: sha512-TWia4qNyW3aUTR5nMcGhu3tc7qFHMBA9U16PB/sCCqZwuuc8tyvggqRNiPr/FUOzFCZsnCwL69tu8k5z+O9svQ==}
-    engines: {node: '>=22.0.0'}
+  '@secretlint/profiler@15.3.0':
+    resolution: {integrity: sha512-rypQwaEWSmy8VVGYTV/bulz4KDnFuf4uwCPzIWBlO6oaeNqM+GPKZmbS039oCS38oftU+L9Lwup4YQuEAI4GqQ==}
+    engines: {node: '>=22.18.0'}
 
-  '@secretlint/resolver@14.1.0':
-    resolution: {integrity: sha512-R8dVmWYFnNg1U8IG1zb96LgCegBf5kC62jQcH73ZzeW9l8Wgs5XgVr2T86A5S7jv7de2wKtHsYZx4hZ6H2mmSw==}
-    engines: {node: '>=22.0.0'}
+  '@secretlint/resolver@15.3.0':
+    resolution: {integrity: sha512-PGKl0elr8qo6w6y5g2X0zYUZuWEc+bcYdKtHYw0WupKJ0pKmhoSOazSRP2jXHGAWAdGgjjt5vNilDh/y4Oqi3g==}
+    engines: {node: '>=22.18.0'}
 
-  '@secretlint/source-creator@14.1.0':
-    resolution: {integrity: sha512-YX0CcN+CsXj8LsAu+yzxG2Wfu+lDmiatzgA7MF6SxRGcsNOJPTcTHycDoH/M7lNEzdBgohGlThIosx/KeHH6PQ==}
-    engines: {node: '>=22.0.0'}
+  '@secretlint/source-creator@15.3.0':
+    resolution: {integrity: sha512-3qyECzxqFwG0ovYlXfHJ9X0MnJqE59U0MhsH9tj5FCeXes3ffJRpHcIDLtBke6XcOA7NQHrDA9I/POKOnvQyHQ==}
+    engines: {node: '>=22.18.0'}
 
-  '@secretlint/types@14.1.0':
-    resolution: {integrity: sha512-Z4VJk5upfLfanrjDbYwTJN1WK+KmZygoCoi1kvPdfS1KyNsLQIqCBG3ALNJLQV+hhHKD1qD3DfT+RLChaHyXGQ==}
-    engines: {node: '>=22.0.0'}
+  '@secretlint/types@15.3.0':
+    resolution: {integrity: sha512-TMG+4Lm1EV5OqRmxU8pSWmmhgEh+pu+RQ6p2DWSRFPfQq0WI26jo2tDKGAZhnKlGWW0TgDOgGPLjINIhWn1F4g==}
+    engines: {node: '>=22.18.0'}
 
-  '@secretlint/walker@14.1.0':
-    resolution: {integrity: sha512-kIfmc/eB2xJqc2gezwQPqAtlojfYjHrUzuKTa4BJX0uWnkKtsqnaklIXeJCndLW9LdYKz0/bRWTWud1Xtu+6qw==}
-    engines: {node: '>=22.0.0'}
+  '@secretlint/walker@15.3.0':
+    resolution: {integrity: sha512-WueLWrkO2+4xidvHcYix2UBZyWwK7S9dSlLW2xfFX6/1sSUj7jYO85lTWtPgIzhVWXg+BnxnDk5d5P5O8IUJZQ==}
+    engines: {node: '>=22.18.0'}
 
   '@shikijs/core@4.6.0':
     resolution: {integrity: sha512-bfd4OKgvoyXYiYmMRuleA656P4V7M/Du9lcTl38Ngm6KszMj7bq4J1IGZwSYR4c95Tv5UQALtYNWUwaI9UT3xw==}
@@ -3427,10 +3427,6 @@ packages:
     resolution: {integrity: sha512-Ceh+7ox5qe7LJuLHoY0feh3pHuUDHAcRUeyL2VYghZwfpkNIy/+8Ocg0a3UuSoYzavmylwuLWQOf3hl0jjMMIw==}
     engines: {node: '>=8'}
 
-  binaryextensions@6.11.0:
-    resolution: {integrity: sha512-sXnYK/Ij80TO3lcqZVV2YgfKN5QjUWIRk/XSm2J/4bd/lPko3lvk0O4ZppH6m+6hB2/GTu+ptNwVFe1xh+QLQw==}
-    engines: {node: '>=4'}
-
   bindings@1.5.0:
     resolution: {integrity: sha512-p2q/t/mhvuOj/UeLlV6566GD/guowlr0hHxClI0W9m7MWYkL1F0hLo+0Aexs9HSPCtR1SXQ0TD3MMKrXZajbiQ==}
 
@@ -3813,10 +3809,6 @@ packages:
 
   duplexer@0.1.2:
     resolution: {integrity: sha512-jtD6YG370ZCIi/9GTaJKQxWTZD045+4R4hTk/x1UyoqadyJ9x9CgSi1RlVDQF8U2sxLLSnFkCaMihqljHIWgMg==}
-
-  editions@6.22.0:
-    resolution: {integrity: sha512-UgGlf8IW75je7HZjNDpJdCv4cGJWIi6yumFdZ0R7A8/CIhQiWUjyGLCxdHpd8bmyD1gnkfUNK0oeOXqUS2cpfQ==}
-    engines: {ecmascript: '>= es5', node: '>=4'}
 
   ee-first@1.1.1:
     resolution: {integrity: sha512-WMwm9LhRUo+WUaRN+vRuETqG89IgZphVSNkdFgeb6sS/E4OrDIN7t48CAewSHXc6C8lefD8KKfr5vY61brQlow==}
@@ -4365,10 +4357,6 @@ packages:
     resolution: {integrity: sha512-+GyfWVBmUmaO0Bf8xneG1NL7G1y7rFw2wmNjTZogHBMJwafZjyo0W7WiGx1JCHZG0yzEi51mYxItp9au9Q4Iew==}
     engines: {node: '>=14.17'}
     hasBin: true
-
-  istextorbinary@9.5.0:
-    resolution: {integrity: sha512-5mbUj3SiZXCuRf9fT3ibzbSSEWiy63gFfksmGfdOzujPjW3k+z8WvIBxcJHBoQNlaZaiyB25deviif2+osLmLw==}
-    engines: {node: '>=4'}
 
   jiti@2.7.0:
     resolution: {integrity: sha512-AC/7JofJvZGrrneWNaEnJeOLUx+JlGt7tNa0wZiRPT4MY1wmfKjt2+6O2p2uz2+skll8OZZmJMNqeke7kKbNgQ==}
@@ -5587,8 +5575,9 @@ packages:
     resolution: {integrity: sha512-hek2mFQpPuI4E1BBKrSto+BU3e3x4xuarsbiwr3+lf7p44juvFMV0XFWQAP3xUyqXA4RrXLIoaSUGbSt056ZMw==}
     engines: {node: '>= 0.6'}
 
-  rc-config-loader@4.2.0:
-    resolution: {integrity: sha512-PoQabZw5RBxSW9jJhI1WJ8hpLYCjF4PrkhqkkjXYKRpWTo1cn3ovdXku2spdS79dnD3pT/axXeEUnwbG8qxz9A==}
+  rc-config-loader@5.0.1:
+    resolution: {integrity: sha512-oZvBKbSLROCA2zceOJ2btgkSv94Ft81NkdavA1NZUVkS65JAmAXZZcawBlm0fXfV19sTH46winE/YfpwXemOlA==}
+    engines: {node: '>=22.18.0'}
 
   rc9@3.1.0:
     resolution: {integrity: sha512-ufjkNVzbRHKcCOmTahZkmVsyc3W+MSk3jY03m+a7tGHkIsdVMG9l10/3HvFbWkkKzY5VFp3pkRsIo/UYgmFL7Q==}
@@ -5740,9 +5729,9 @@ packages:
   scule@1.3.0:
     resolution: {integrity: sha512-6FtHJEvt+pVMIB9IBY+IcCJ6Z5f1iQnytgyfKMhDKgmzYG+TeH/wx1y3l27rshSbLiSanrR9ffZDrEsmjlQF2g==}
 
-  secretlint@14.1.0:
-    resolution: {integrity: sha512-+7k1wy85IS01K4r/lJHEGIijZ3IiyzwzkZDZ0GBxbxhi7mYovfMqju2TADOU2k4kb47t+SLeGbmxDDGGvQeYTQ==}
-    engines: {node: '>=22.0.0'}
+  secretlint@15.3.0:
+    resolution: {integrity: sha512-BiFftoQi/43yIXDcucaQT+JI/FUqc9yykrjH4iGlxBDnLbiSvXl0M3GmKdfs2I537yGIVZcsqFSixr/DFK7JdQ==}
+    engines: {node: '>=22.18.0'}
     hasBin: true
 
   semver@6.3.1:
@@ -5980,10 +5969,6 @@ packages:
 
   text-decoder@1.2.7:
     resolution: {integrity: sha512-vlLytXkeP4xvEq2otHeJfSQIRyWxo/oZGEbXrtEEF9Hnmrdly59sUbzZ/QgyWuLYHctCHxFF4tRQZNQ9k60ExQ==}
-
-  textextensions@6.11.0:
-    resolution: {integrity: sha512-tXJwSr9355kFJI3lbCkPpUH5cP8/M0GGy2xLO34aZCjMXBaK3SoPnZwr/oWmo1FdCnELcs4npdCIOFtq9W3ruQ==}
-    engines: {node: '>=4'}
 
   tiny-inflate@1.0.3:
     resolution: {integrity: sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw==}
@@ -6383,10 +6368,6 @@ packages:
   verkit@0.5.0:
     resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
     engines: {node: '>=18.12.0'}
-
-  version-range@4.15.0:
-    resolution: {integrity: sha512-Ck0EJbAGxHwprkzFO966t4/5QkRuzh+/I1RxhLgUKKwEn+Cd8NwM60mE3AqBZg5gYODoXW0EFsQvbZjRlvdqbg==}
-    engines: {node: '>=4'}
 
   vfile-location@5.0.3:
     resolution: {integrity: sha512-5yXvWDEgqeiYiBe1lbxYF7UMAIm/IcopxMHrMQDq3nvKcjPKIhZklUKL+AE7J7uApI4kwe2snsK+eI6UTj9EHg==}
@@ -8872,28 +8853,28 @@ snapshots:
   '@rollup/rollup-win32-x64-msvc@4.69.3':
     optional: true
 
-  '@secretlint/config-creator@14.1.0(supports-color@10.2.2)':
+  '@secretlint/config-creator@15.3.0(supports-color@10.2.2)':
     dependencies:
-      '@secretlint/core': 14.1.0(supports-color@10.2.2)
-      '@secretlint/types': 14.1.0
+      '@secretlint/core': 15.3.0(supports-color@10.2.2)
+      '@secretlint/types': 15.3.0
     transitivePeerDependencies:
       - supports-color
 
-  '@secretlint/config-loader@14.1.0(supports-color@10.2.2)':
+  '@secretlint/config-loader@15.3.0(supports-color@10.2.2)':
     dependencies:
-      '@secretlint/core': 14.1.0(supports-color@10.2.2)
-      '@secretlint/profiler': 14.1.0
-      '@secretlint/resolver': 14.1.0
-      '@secretlint/types': 14.1.0
+      '@secretlint/core': 15.3.0(supports-color@10.2.2)
+      '@secretlint/profiler': 15.3.0
+      '@secretlint/resolver': 15.3.0
+      '@secretlint/types': 15.3.0
       debug: 4.4.3(supports-color@10.2.2)
-      rc-config-loader: 4.2.0(supports-color@10.2.2)
+      rc-config-loader: 5.0.1(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@secretlint/core@14.1.0(supports-color@10.2.2)':
+  '@secretlint/core@15.3.0(supports-color@10.2.2)':
     dependencies:
-      '@secretlint/profiler': 14.1.0
-      '@secretlint/types': 14.1.0
+      '@secretlint/profiler': 15.3.0
+      '@secretlint/types': 15.3.0
       '@textlint/regexp-string-matcher': 2.0.4
       debug: 4.4.3(supports-color@10.2.2)
       picomatch: 4.0.7
@@ -8901,41 +8882,39 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@secretlint/formatter@14.1.0(supports-color@10.2.2)':
+  '@secretlint/formatter@15.3.0(supports-color@10.2.2)':
     dependencies:
-      '@secretlint/resolver': 14.1.0
-      '@secretlint/types': 14.1.0
+      '@secretlint/core': 15.3.0(supports-color@10.2.2)
+      '@secretlint/resolver': 15.3.0
+      '@secretlint/types': 15.3.0
       debug: 4.4.3(supports-color@10.2.2)
       js-yaml: 5.5.0
     transitivePeerDependencies:
       - supports-color
 
-  '@secretlint/node@14.1.0(supports-color@10.2.2)':
+  '@secretlint/node@15.3.0(supports-color@10.2.2)':
     dependencies:
-      '@secretlint/config-loader': 14.1.0(supports-color@10.2.2)
-      '@secretlint/core': 14.1.0(supports-color@10.2.2)
-      '@secretlint/formatter': 14.1.0(supports-color@10.2.2)
-      '@secretlint/profiler': 14.1.0
-      '@secretlint/source-creator': 14.1.0
-      '@secretlint/types': 14.1.0
+      '@secretlint/config-loader': 15.3.0(supports-color@10.2.2)
+      '@secretlint/core': 15.3.0(supports-color@10.2.2)
+      '@secretlint/formatter': 15.3.0(supports-color@10.2.2)
+      '@secretlint/profiler': 15.3.0
+      '@secretlint/source-creator': 15.3.0
+      '@secretlint/types': 15.3.0
       debug: 4.4.3(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
 
-  '@secretlint/profiler@14.1.0': {}
+  '@secretlint/profiler@15.3.0': {}
 
-  '@secretlint/resolver@14.1.0': {}
+  '@secretlint/resolver@15.3.0': {}
 
-  '@secretlint/source-creator@14.1.0':
+  '@secretlint/source-creator@15.3.0':
     dependencies:
-      '@secretlint/types': 14.1.0
-      istextorbinary: 9.5.0
+      '@secretlint/types': 15.3.0
 
-  '@secretlint/types@14.1.0': {}
+  '@secretlint/types@15.3.0': {}
 
-  '@secretlint/walker@14.1.0':
-    dependencies:
-      picomatch: 4.0.7
+  '@secretlint/walker@15.3.0': {}
 
   '@shikijs/core@4.6.0':
     dependencies:
@@ -9909,10 +9888,6 @@ snapshots:
 
   binary-extensions@2.3.0: {}
 
-  binaryextensions@6.11.0:
-    dependencies:
-      editions: 6.22.0
-
   bindings@1.5.0:
     dependencies:
       file-uri-to-path: 1.0.0
@@ -10249,10 +10224,6 @@ snapshots:
   dotenv@17.4.2: {}
 
   duplexer@0.1.2: {}
-
-  editions@6.22.0:
-    dependencies:
-      version-range: 4.15.0
 
   ee-first@1.1.1: {}
 
@@ -10913,12 +10884,6 @@ snapshots:
       pako: 1.0.11
       pify: 4.0.1
       simple-get: 4.0.1
-
-  istextorbinary@9.5.0:
-    dependencies:
-      binaryextensions: 6.11.0
-      editions: 6.22.0
-      textextensions: 6.11.0
 
   jiti@2.7.0: {}
 
@@ -12915,12 +12880,11 @@ snapshots:
 
   range-parser@1.3.0: {}
 
-  rc-config-loader@4.2.0(supports-color@10.2.2):
+  rc-config-loader@5.0.1(supports-color@10.2.2):
     dependencies:
       debug: 4.4.3(supports-color@10.2.2)
       js-yaml: 5.5.0
       json5: 2.2.3
-      require-from-string: 2.0.2
     transitivePeerDependencies:
       - supports-color
 
@@ -13183,14 +13147,14 @@ snapshots:
 
   scule@1.3.0: {}
 
-  secretlint@14.1.0(supports-color@10.2.2):
+  secretlint@15.3.0(supports-color@10.2.2):
     dependencies:
-      '@secretlint/config-creator': 14.1.0(supports-color@10.2.2)
-      '@secretlint/formatter': 14.1.0(supports-color@10.2.2)
-      '@secretlint/node': 14.1.0(supports-color@10.2.2)
-      '@secretlint/profiler': 14.1.0
-      '@secretlint/resolver': 14.1.0
-      '@secretlint/walker': 14.1.0
+      '@secretlint/config-creator': 15.3.0(supports-color@10.2.2)
+      '@secretlint/formatter': 15.3.0(supports-color@10.2.2)
+      '@secretlint/node': 15.3.0(supports-color@10.2.2)
+      '@secretlint/profiler': 15.3.0
+      '@secretlint/resolver': 15.3.0
+      '@secretlint/walker': 15.3.0
       debug: 4.4.3(supports-color@10.2.2)
     transitivePeerDependencies:
       - supports-color
@@ -13492,10 +13456,6 @@ snapshots:
       b4a: 1.9.0
     transitivePeerDependencies:
       - react-native-b4a
-
-  textextensions@6.11.0:
-    dependencies:
-      editions: 6.22.0
 
   tiny-inflate@1.0.3: {}
 
@@ -13879,8 +13839,6 @@ snapshots:
       typescript: 7.1.2
 
   verkit@0.5.0: {}
-
-  version-range@4.15.0: {}
 
   vfile-location@5.0.3:
     dependencies:
