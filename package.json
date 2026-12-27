@@ -41,7 +41,7 @@
     "remark-gfm": "^4.0.1",
     "remark-mdc": "^3.11.1",
     "remark-rehype": "^11.1.2",
-    "secretlint": "^14.1.0",
+    "secretlint": "^15.2.0",
     "typescript-native": "npm:typescript@7.1.2",
     "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0",
