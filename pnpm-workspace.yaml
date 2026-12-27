@@ -9,7 +9,7 @@ minimumReleaseAgeExclude:
   - "oxlint-plugin-vize"
 
 overrides:
-  chokidar: "^3.6.0"
+  chokidar: "^6.0.1"
 
 publicHoistPattern:
   - "@shikijs/*"
