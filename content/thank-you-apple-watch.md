@@ -1,17 +1,16 @@
 ---
 title: Thank You Apple Watch file
+date: 2026.11.15
 description: スマホを新しくしたついでにApple Watch をやめました
-seo:
-  title: Apple Watch をやめました
-  description: スマホを新しくしたついでにApple Watch をやめました
+draft: false
 navigation:
   title: Apple Watch をやめました
   description: スマホを新しくしたついでにApple Watch をやめました
-draft: false
-date: 2026.11.15
+seo:
+  title: Apple Watch をやめました
 ---
 
-# Thank You Apple Watch file
+# Thank You Apple Watch
 
 2 週間前くらいに iPhone 11 Pro Max から iPhone 17e に機種変更した
 
