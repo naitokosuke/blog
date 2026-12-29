@@ -1,5 +1,5 @@
 ---
-title: Thank You Apple Watch file
+title: Thank You Apple Watch
 date: 2026.11.15
 description: スマホを新しくしたついでにApple Watch をやめました
 draft: false
@@ -8,6 +8,7 @@ navigation:
   description: スマホを新しくしたついでにApple Watch をやめました
 seo:
   title: Apple Watch をやめました
+tags: []
 ---
 
 # Thank You Apple Watch
