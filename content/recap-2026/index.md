@@ -94,13 +94,13 @@ jiyu だけで PR 365 件、issue 325 件です。dotfiles が 102 件、awesome
 
 ### 作成するものと言語
 
-| 時期          | 作成したもの                                  | 言語、フレームワーク                 |
-| ------------- | --------------------------------------------- | ------------------------------------ |
-| 1 月から 3 月 | Web サイト (blog、digest、lab)                | Nuxt、Vue                            |
-| 1 月から 3 月 | Nix flake (vize-nix、octorus-nix、vp-nix)     | Nix                                  |
-| 8 月以降      | CLI と daemon (jiyu、12 月の ai-cant-comment) | Rust。jiyu は tokio、hyper、rustls   |
-| 11 月と 12 月 | Web アプリ (ueumi、prayglound)                | Vue 3.6 の RC。Nuxt は使用していない |
-| 12 月         | macOS 用のツール (haipaki、gyaku)             | Swift                                |
+| 時期          | 作成したもの                                  | 言語、フレームワーク                          |
+| ------------- | --------------------------------------------- | --------------------------------------------- |
+| 1 月から 3 月 | Web サイト (blog、digest、lab)                | Nuxt、Vue                                     |
+| 1 月から 3 月 | Nix flake (vize-nix、octorus-nix、vp-nix)     | Nix                                           |
+| 8 月以降      | CLI と daemon (jiyu、12 月の ai-cant-comment) | Rust。jiyu は tokio、hyper、rustls            |
+| 11 月と 12 月 | Web アプリ (ueumi、prayglound)                | Vue 3.6 の RC と Vapor。Nuxt は使用していない |
+| 12 月         | macOS 用のツール (haipaki、gyaku)             | Swift                                         |
 
 前半は Web サイトと Nix のパッケージが中心で、後半は Rust と Swift で実装したツールが増えています。
 
