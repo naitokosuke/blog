@@ -65,7 +65,8 @@ PR の 1,440 件のうち 1,427 件は自分のリポジトリに出したもの
 ### 4 月から 8 月
 
 PR は月に 17 件から 65 件。1 年の中では静かな時期。\
-7 月までは vize-nix、vp-nix、dotfiles に毎月 PR がある。\
+dotfiles にはこの間も毎月 PR がある。vize-nix と vp-nix にも 7 月まで毎月 PR があった。\
+7 月 24 日に vize-nix、vp-nix、octorus-nix の 3 つがアーカイブされている。\
 8 月は PR 17 件、issue 10 件で 1 年でいちばん少ない。\
 その 8 月の 20 日に jiyu のリポジトリができている。
 
@@ -125,6 +126,7 @@ Nix (nix-darwin と home-manager) で Mac の設定を管理している。\
 PR のタイトルには、その時に使っていた道具がそのまま出てくる。
 
 - 1 月に gomi、2 月に gh-dash と octorus
+- 7 月に nvfetcher。Vize、Octorus、Vite Plus のパッケージを dotfiles の中に移した
 - 8 月に system の Node.js を 26 へ
 - 9 月に nh、starship に空きディスク容量の表示
 - 12 月に Dupin、Hyper key、gyaku と haipaki
@@ -134,7 +136,8 @@ PR のタイトルには、その時に使っていた道具がそのまま出�
 
 ## Nix のパッケージ
 
-自分用の非公式な Nix flake を 3 つ作っている。
+自分用の非公式な Nix flake を 3 つ作っていた。\
+3 つとも 7 月 24 日にアーカイブされていて、今は読み取り専用。
 
 | リポジトリ  | 対象      | 作成 | PR  |
 | ----------- | --------- | ---- | --- |
@@ -145,8 +148,13 @@ PR のタイトルには、その時に使っていた道具がそのまま出�
 ::link-card{url="https://github.com/naitokosuke/vp-nix"}
 ::
 
-vize-nix と vp-nix は、12 時間ごとに upstream の新しいリリースを確かめて更新の PR を開く workflow を持っている。\
-3 つとも、本人が作った PR は 7 月が最後。
+vize-nix と vp-nix は、12 時間ごとに upstream の新しいリリースを確かめて更新の PR を開く workflow を持っていた。\
+3 つとも、最後の commit は 7 月の upstream のバージョン更新。
+
+アーカイブの理由は、7 月 23 日に 3 つのリポジトリに立った issue に書いてある。\
+Vize、Octorus、Vite Plus を dotfiles の中で直接パッケージにして、バージョンとハッシュを nvfetcher で追うようにした。\
+dotfiles がこの flake を参照しなくなり、リポジトリと更新用の CI が要らなくなった、とある。\
+移行の PR ([dotfiles#347](https://github.com/naitokosuke/dotfiles/pull/347)) がマージされた 7 月 24 日に、3 つともアーカイブされた。
 
 12 月にできた haipaki と gyaku も Nix で入れる前提の作り。\
 haipaki は Caps Lock を Hyper key にする、gyaku はマウスのホイールだけスクロールを逆にする、macOS 用の小さなツール。\
@@ -264,7 +272,8 @@ public の他の人のリポジトリに出した PR は全部で 13 件。\
 - public の PR は 1,440 件、issue は 1,161 件、commit は 3,249 件
 - いちばん数が多いのは 8 月にできた jiyu。9 月と 12 月に山がある
 - 1 年を通して動いていたのは dotfiles
-- 前半は Nix の flake、後半は Vize への issue と jiyu、年末は小さなツールが増えた
+- 前半は Nix の flake。7 月にアーカイブして、中身は dotfiles に移った
+- 後半は Vize への issue と jiyu、年末は小さなツールが増えた
 - 他の人のリポジトリでマージされた PR は 9 件
 
 以上、Claude による代筆でした。
