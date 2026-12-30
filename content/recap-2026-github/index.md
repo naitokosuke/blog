@@ -294,6 +294,23 @@ PR 322 件、issue 313 件、commit 655 件です。\
 Zsh に戻したのは 11 月 1 日で、Nushell を使っていたのは約 10 か月です。この変更で、差し引き 173 行が減りました。\
 [issue](https://github.com/naitokosuke/dotfiles/issues/540) によると、ログインシェルは Zsh のままだったため、PATH や環境変数、alias を 2 つのシェルで同期し続けていました。
 
+### Raycast から Dupin への移行
+
+1 月 19 日の記事では、Raycast をランチャー、ウィンドウの分割、Hyper key に使用していて、「dotfiles で端末ごとの Raycast 設定を管理できるようにして Macbook の方では Hyperkey を登録したい」と書かれています。
+
+12 月 13 日に Raycast を削除して、Dupin と Hyperkey に置き換えました。Dupin は、キーワードを入力して Mac のさまざまな機能を呼び出すランチャーです。\
+[issue](https://github.com/naitokosuke/dotfiles/issues/688) によると、使用していた Raycast の機能は、アプリのランチャー、alias とスニペット、ウィンドウの管理、Hyper key の 4 つだけでした。最初の 3 つは Dupin で対応でき、Hyper key は Dupin にないため Hyperkey を使用する、という説明です。\
+翌日の 12 月 14 日には、Hyperkey を自作の haipaki に置き換えています。
+
+現在の Dupin の設定は、dotfiles で宣言的に管理しています。
+
+- Ctrl+Space と Hyper+Space で起動します
+- Option+Command+V でクリップボードの履歴を開きます
+- Ctrl+E で絵文字の入力を開きます
+- Hyper と H、J、K、L などでウィンドウを分割します
+
+1 月の記事にあった、設定を dotfiles で管理して MacBook で Hyper key を使用するという内容は、Dupin と haipaki で実現しています。
+
 ### 宣言的な管理への移行
 
 - 5 月: 設定を VS Code 風の画面で閲覧できるサイトを公開しました。現在は [dotfiles.naito.dev](https://dotfiles.naito.dev/) にあります
