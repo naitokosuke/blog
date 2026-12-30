@@ -124,6 +124,12 @@ awesome-vue-ui-collections と dotfiles のサイトは、Void にデプロイ�
 
 Vize への移行の時期は「Vize」の節に、blog の構成の変化は「blog と slides」の節にまとめています。
 
+### Nix の依存管理
+
+dotfiles は 12 月 29 日に、依存の管理を flake の inputs と flake.lock から tack に移行しました ([dotfiles#836](https://github.com/naitokosuke/dotfiles/pull/836))。\
+依存は `.tack/pins.toml` で固定しています。`flake.nix` は inputs を宣言しないエントリーポイントとして残っていて、`nh` や `nix flake check` はこれまでどおり使用できます。\
+移行済みなのは dotfiles だけで、blog、slides、jiyu、ai-cant-comment は現在も flake.lock を使用しています。
+
 ## jiyu
 
 ::link-card{url="https://github.com/naitokosuke/jiyu"}
