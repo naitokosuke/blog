@@ -88,6 +88,42 @@ awesome-vue-ui-collections を作成したのも 10 月 13 日です。
 jiyu だけで PR 365 件、issue 325 件です。dotfiles が 102 件、awesome-vue-ui-collections が 47 件です。\
 12 月 12 日から 14 日の 3 日間に、prayglound、haipaki、ai-cant-comment、gyaku の 4 つのリポジトリを作成しています。
 
+## 技術スタックの変化
+
+作成するものの種類と、使用する言語やツールも、1 年の間に変わっています。
+
+### 作成するものと言語
+
+| 時期          | 作成したもの                                  | 言語、フレームワーク                 |
+| ------------- | --------------------------------------------- | ------------------------------------ |
+| 1 月から 3 月 | Web サイト (blog、digest、lab)                | Nuxt、Vue                            |
+| 1 月から 3 月 | Nix flake (vize-nix、octorus-nix、vp-nix)     | Nix                                  |
+| 8 月以降      | CLI と daemon (jiyu、12 月の ai-cant-comment) | Rust。jiyu は tokio、hyper、rustls   |
+| 11 月と 12 月 | Web アプリ (ueumi、prayglound)                | Vue 3.6 の RC。Nuxt は使用していない |
+| 12 月         | macOS 用のツール (haipaki、gyaku)             | Swift                                |
+
+前半は Web サイトと Nix のパッケージが中心で、後半は Rust と Swift で実装したツールが増えています。
+
+### Web のツールチェーン
+
+Web のリポジトリで使用するツールは、年初と 12 月で次のように変わりました。
+
+| 項目                  | 年初                              | 12 月                  |
+| --------------------- | --------------------------------- | ---------------------- |
+| lint                  | ESLint (blog、digest、slides)     | Vize                   |
+| 型検査                | TypeScript 5.x。slides は vue-tsc | TypeScript 7.1 と Vize |
+| パッケージ管理        | pnpm 9 (slides)、pnpm 10 (blog)   | pnpm 12                |
+| Cloudflare のデプロイ | wrangler                          | wrangler と `cf`       |
+
+Vite+ は、3 月 29 日に作成した lab では最初から使用しています。\
+既存のリポジトリには、slides が 9 月 7 日、blog が 9 月 25 日、awesome-vue-ui-collections が 10 月 20 日、digest が 11 月 1 日に導入しました。\
+11 月以降に作成した me、ueumi、prayglound は、最初から Vite+ を使用しています。
+
+Cloudflare へのデプロイは、slides が 11 月 1 日、lab が 11 月 7 日に wrangler から `cf` に移行しました。prayglound も `cf` でデプロイしています。\
+awesome-vue-ui-collections と dotfiles のサイトは、Void にデプロイしています。
+
+Vize への移行の時期は「Vize」の節に、blog の構成の変化は「blog と slides」の節にまとめています。
+
 ## jiyu
 
 ::link-card{url="https://github.com/naitokosuke/jiyu"}
@@ -435,6 +471,7 @@ public の他の人のリポジトリに作成した PR は、全部で 13 件�
 - 1 年を通して活動があったのは dotfiles です。Nix のファイルは 17 個から 61 個に増えました
 - 前半は Nix の flake が中心です。7 月にアーカイブして、内容は dotfiles に移行しました
 - 後半は自分のリポジトリを Vize に移行して、見つかった不具合を issue として報告しました
+- 作成するものは、Web サイトと Nix のパッケージから、Rust と Swift のツールに広がりました。Web のツールは Vite+ と Vize に移行しました
 - 年末は小さなツールが増えました
 - 他の人のリポジトリでマージされた PR は 9 件です
 
