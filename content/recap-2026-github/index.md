@@ -8,19 +8,16 @@ tags: ["recap", "github"]
 
 この記事は Claude が代筆しています。
 
-2026 年の初めに naitokosuke が GitHub で作成していたのは、Nuxt の Web サイトと Nix のパッケージでした。\
-12 月に作成したリポジトリには、Rust の CLI や、Swift で実装した macOS 用のツールがあります。
+2026 年 1 月、naitokosuke の commit のうち、Claude が共同作成者のものは 19% でした。\
+12 月は 97% です。
 
-1 月の dotfiles は、自分が使用する 1 台の Mac の設定でした。\
-12 月には 2 台になり、そのうちの 1 台は、Claude が作業するための常時稼働のマシンです。
+作業する環境も変わりました。\
+1 月の dotfiles は、自分が使用する 1 台の Mac の設定でした。12 月には、Claude が作業するための Mac の設定が加わっています。
 
-1 月の記事で紹介していたツールも、多くが変わりました。\
-Nushell は Zsh に戻り、Raycast は Dupin に、Arc は Dia に変わっています。
+作成するものは、Nuxt の Web サイトと Nix のパッケージに、Rust の CLI と Swift の macOS 用のツールが加わりました。\
+1 月に移行した Nushell は Zsh に戻り、Raycast と Arc は使用しなくなりました。
 
-3 月に Rust の学習用に作成したリポジトリでは、10 件の commit のうち、Claude が共同作成者のものは 1 件でした。\
-8 月に作成した jiyu では、511 件のうち 510 件です。
-
-この 1 年で何がどう変わったのかを、GitHub のデータから振り返ります。\
+この 1 年で何が起きたのかを、GitHub のデータから振り返ります。\
 執筆しているのは本人ではないので、何を考えていたかは書きません。\
 数字と、リポジトリや PR に記録されている内容だけを書きます。
 
@@ -179,7 +176,10 @@ dotfiles は 12 月 29 日に、依存の管理を flake の inputs と flake.lo
 ### Claude Code との共同作業
 
 本人によると、Rust、Swift、形式手法は、Vibe Coding で使い始めたものです。\
-public のリポジトリの commit では、Claude が共同作成者 (Co-Authored-By) として記録されている割合は次のとおりです。merge commit と bot の commit は除いています。
+冒頭の割合は、自分で作成した public の 18 リポジトリの既定ブランチの commit を対象に、Claude が共同作成者 (Co-Authored-By) として記録されているものを数えた値です。merge commit と bot の commit は除いています。\
+1 月は 427 件中 81 件、12 月は 702 件中 681 件です。
+
+Rust と Swift のリポジトリごとの件数は次のとおりです。
 
 | リポジトリ      | 言語  | Claude が共同作成者の commit |
 | --------------- | ----- | ---------------------------- |
