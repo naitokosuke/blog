@@ -108,14 +108,13 @@ jiyu だけで PR 365 件、issue 325 件です。dotfiles が 102 件、awesome
 
 Web のリポジトリで使用するツールは、年初と 12 月で次のように変わりました。
 
-| 項目                  | 年初                                                 | 12 月                               |
-| --------------------- | ---------------------------------------------------- | ----------------------------------- |
-| ツールチェーン        | ツールごとに個別に導入                               | Vite+                               |
-| lint                  | ESLint (blog、digest、slides)。blog は Oxlint も併用 | Vize。Vite+ 経由の Oxlint も使用    |
-| フォーマット          | ESLint Stylistic (blog)、Prettier (slides)           | Oxfmt                               |
-| 型検査                | TypeScript 5.x。slides は vue-tsc                    | TypeScript 7.1 と Vize。一部は tsrs |
-| パッケージ管理        | pnpm 9 (slides)、pnpm 10 (blog)                      | pnpm 12                             |
-| Cloudflare のデプロイ | wrangler                                             | wrangler と `cf`                    |
+| 項目           | 年初                                                 | 12 月                               |
+| -------------- | ---------------------------------------------------- | ----------------------------------- |
+| ツールチェーン | ツールごとに個別に導入                               | Vite+                               |
+| lint           | ESLint (blog、digest、slides)。blog は Oxlint も併用 | Vize。Vite+ 経由の Oxlint も使用    |
+| フォーマット   | ESLint Stylistic (blog)、Prettier (slides)           | Oxfmt                               |
+| 型検査         | TypeScript 5.x。slides は vue-tsc                    | TypeScript 7.1 と Vize。一部は tsrs |
+| パッケージ管理 | pnpm 9 (slides)、pnpm 10 (blog)                      | pnpm 12                             |
 
 Vite+ は、公式の説明では「The Unified Toolchain for the Web」で、開発サーバー、ビルド、lint、フォーマットを `vp` コマンドにまとめるツールチェーンです。\
 3 月 29 日に作成した lab では最初から使用しています。\
@@ -129,10 +128,27 @@ tsrs は Oxc のプロジェクトによる、TypeScript 7 のコンパイラの
 slides が 10 月 26 日、lab が 11 月 6 日、awesome-vue-ui-collections が 12 月 7 日に導入しました。11 月 28 日に作成した ueumi と、12 月 12 日に作成した prayglound は、最初から使用しています。\
 `.vue` のファイルは、Vize の content mapper を通して型検査します。
 
-Cloudflare へのデプロイは、slides が 11 月 1 日、lab が 11 月 7 日に wrangler から `cf` に移行しました。prayglound も `cf` でデプロイしています。\
-awesome-vue-ui-collections と dotfiles のサイトは、Void にデプロイしています。
-
 Vize への移行の時期は「Vize」の節に、blog の構成の変化は「blog と slides」の節にまとめています。
+
+### ホスティングとデプロイ
+
+本人によると、ホスティングは Cloudflare に寄せています。\
+`cf` は Cloudflare の公式の CLI です。Void は、Cloudflare Workers 向けのフルスタックフレームワークとデプロイ用の CLI です。
+
+| リポジトリ                 | デプロイ先         | 方法     | 時期                                     |
+| -------------------------- | ------------------ | -------- | ---------------------------------------- |
+| slides                     | Cloudflare Workers | `cf`     | 11 月 1 日に wrangler から移行           |
+| lab                        | Cloudflare         | `cf`     | 11 月 7 日に wrangler から移行           |
+| prayglound                 | Cloudflare         | `cf`     | 12 月 12 日の作成時から                  |
+| digest                     | Cloudflare         | wrangler | 変更なし                                 |
+| dotfiles のサイト          | Cloudflare Workers | Void     | 5 月 24 日に公開                         |
+| awesome-vue-ui-collections | Cloudflare Workers | Void     | 11 月 22 日から                          |
+| blog                       | Vercel             | Vercel   | 1 月 17 日に Cloudflare Workers から移行 |
+
+dotfiles のサイトは、9 月 11 日から main への push のたびに自動でデプロイしています。11 月 13 日には、有効期限のある token をやめて GitHub の OIDC でデプロイするようにしました。\
+awesome-vue-ui-collections も、12 月 5 日から GitHub の OIDC で自動デプロイしています。
+
+blog だけは Vercel にデプロイしています。理由は「blog と slides」の節に書いています。
 
 ### 依存の更新
 
@@ -147,6 +163,30 @@ preset では、公開から 2 日たっていないリリースは更新の対�
 dotfiles は 12 月 29 日に、依存の管理を flake の inputs と flake.lock から tack に移行しました ([dotfiles#836](https://github.com/naitokosuke/dotfiles/pull/836))。\
 依存は `.tack/pins.toml` で固定しています。`flake.nix` は inputs を宣言しないエントリーポイントとして残っていて、`nh` や `nix flake check` はこれまでどおり使用できます。\
 移行済みなのは dotfiles だけで、blog、slides、jiyu、ai-cant-comment は現在も flake.lock を使用しています。
+
+### Claude Code との共同作業
+
+本人によると、Rust、Swift、形式手法は、Vibe Coding で使い始めたものです。\
+public のリポジトリの commit では、Claude が共同作成者 (Co-Authored-By) として記録されている割合は次のとおりです。merge commit と bot の commit は除いています。
+
+| リポジトリ      | 言語  | Claude が共同作成者の commit |
+| --------------- | ----- | ---------------------------- |
+| ssotyle         | Rust  | 10 件中 1 件                 |
+| jiyu            | Rust  | 511 件中 510 件              |
+| ai-cant-comment | Rust  | 16 件中 16 件                |
+| haipaki         | Swift | 5 件中 5 件                  |
+| gyaku           | Swift | 3 件中 3 件                  |
+
+3 月に作成した ssotyle の README には「I'm learning Rust with this.」と書かれています。\
+jiyu の件数は main の commit を数えたもので、9 月 25 日以前の 230 個の commit は 1 つにまとめて数えています。
+
+形式手法については、次の記録があります。
+
+- 8 月 14 日に、dotfiles で Idris 2 をインストールしています
+- jiyu は 9 月 25 日から Kani で証明を書いていて、12 月 30 日の時点で `kani::proof` が 44 か所あります
+- haipaki は、12 月 14 日の最初の実装の commit で、キーの処理を TLA+ で仕様として記述しています
+- ueumi の README は、目的のひとつに形式手法によるモデリングを挙げています
+- prayglound には TLA+ と TLC が含まれています
 
 ## jiyu
 
@@ -445,8 +485,6 @@ nxui を追加する PR もこの日です。
 - [me](https://github.com/naitokosuke/me): `npx naitokosuke` で実行できる自己紹介の CLI です
 - [renovate-config](https://github.com/naitokosuke/renovate-config): 自分のリポジトリで共有する Renovate の preset です
 
-jiyu の Kani、haipaki の TLA+、ueumi の形式手法、prayglound に含まれる TLA+ と TLC というように、秋から年末のリポジトリでは検証ツールが繰り返し使われています。
-
 ## 他の人のリポジトリでマージされた PR
 
 public のリポジトリで 9 件です。
@@ -496,6 +534,8 @@ public の他の人のリポジトリに作成した PR は、全部で 13 件�
 - 前半は Nix の flake が中心です。7 月にアーカイブして、内容は dotfiles に移行しました
 - 後半は自分のリポジトリを Vize に移行して、見つかった不具合を issue として報告しました
 - 作成するものは、Web サイトと Nix のパッケージから、Rust と Swift のツールに広がりました。Web のツールは Vite+ と Vize に移行しました
+- ホスティングは blog を除いて Cloudflare で、デプロイには `cf` と Void を使用しています
+- jiyu、ai-cant-comment、haipaki、gyaku では、ほぼすべての commit に Claude が共同作成者として記録されています
 - 年末は小さなツールが増えました
 - 他の人のリポジトリでマージされた PR は 9 件です
 
