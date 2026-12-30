@@ -108,21 +108,39 @@ jiyu だけで PR 365 件、issue 325 件です。dotfiles が 102 件、awesome
 
 Web のリポジトリで使用するツールは、年初と 12 月で次のように変わりました。
 
-| 項目                  | 年初                              | 12 月                  |
-| --------------------- | --------------------------------- | ---------------------- |
-| lint                  | ESLint (blog、digest、slides)     | Vize                   |
-| 型検査                | TypeScript 5.x。slides は vue-tsc | TypeScript 7.1 と Vize |
-| パッケージ管理        | pnpm 9 (slides)、pnpm 10 (blog)   | pnpm 12                |
-| Cloudflare のデプロイ | wrangler                          | wrangler と `cf`       |
+| 項目                  | 年初                                                 | 12 月                               |
+| --------------------- | ---------------------------------------------------- | ----------------------------------- |
+| ツールチェーン        | ツールごとに個別に導入                               | Vite+                               |
+| lint                  | ESLint (blog、digest、slides)。blog は Oxlint も併用 | Vize。Vite+ 経由の Oxlint も使用    |
+| フォーマット          | ESLint Stylistic (blog)、Prettier (slides)           | Oxfmt                               |
+| 型検査                | TypeScript 5.x。slides は vue-tsc                    | TypeScript 7.1 と Vize。一部は tsrs |
+| パッケージ管理        | pnpm 9 (slides)、pnpm 10 (blog)                      | pnpm 12                             |
+| Cloudflare のデプロイ | wrangler                                             | wrangler と `cf`                    |
 
-Vite+ は、3 月 29 日に作成した lab では最初から使用しています。\
+Vite+ は、公式の説明では「The Unified Toolchain for the Web」で、開発サーバー、ビルド、lint、フォーマットを `vp` コマンドにまとめるツールチェーンです。\
+3 月 29 日に作成した lab では最初から使用しています。\
 既存のリポジトリには、slides が 9 月 7 日、blog が 9 月 25 日、awesome-vue-ui-collections が 10 月 20 日、digest が 11 月 1 日に導入しました。\
 11 月以降に作成した me、ueumi、prayglound は、最初から Vite+ を使用しています。
+
+lint とフォーマットには、Oxc の Oxlint と Oxfmt を Vite+ 経由で使用しています。\
+年初に Oxlint を使用していたのは blog だけでした。
+
+tsrs は Oxc のプロジェクトによる、TypeScript 7 のコンパイラの Rust への移植です。\
+slides が 10 月 26 日、lab が 11 月 6 日、awesome-vue-ui-collections が 12 月 7 日に導入しました。11 月 28 日に作成した ueumi と、12 月 12 日に作成した prayglound は、最初から使用しています。\
+`.vue` のファイルは、Vize の content mapper を通して型検査します。
 
 Cloudflare へのデプロイは、slides が 11 月 1 日、lab が 11 月 7 日に wrangler から `cf` に移行しました。prayglound も `cf` でデプロイしています。\
 awesome-vue-ui-collections と dotfiles のサイトは、Void にデプロイしています。
 
 Vize への移行の時期は「Vize」の節に、blog の構成の変化は「blog と slides」の節にまとめています。
+
+### 依存の更新
+
+12 月 5 日に、自分のリポジトリで共有する Renovate の preset として renovate-config を作成しました。\
+同じ日に、blog、slides、jiyu、digest、lab、ueumi、awesome-vue-ui-collections に Renovate の設定を追加しています。12 月 16 日には dotfiles と me も共有の preset に移行しました。\
+preset では、公開から 2 日たっていないリリースは更新の対象にしません。
+
+11 月 14 日には、GitHub Actions の依存を固定する actions.lock を、dotfiles、jiyu、blog、slides、me に追加しています。
 
 ### Nix の依存管理
 
