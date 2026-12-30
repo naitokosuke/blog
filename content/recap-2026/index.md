@@ -1,8 +1,8 @@
 ---
-title: recap 2026
+title: Recap 2026(GitHub)
 description: 2026 年の GitHub での活動を、公開リポジトリのデータから振り返る。Claude による代筆。
 date: "2026-12-30"
-draft: true
+draft: false
 tags: ["recap", "github"]
 ---
 
