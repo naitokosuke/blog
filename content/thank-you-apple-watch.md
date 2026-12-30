@@ -1,6 +1,6 @@
 ---
 title: Thank You Apple Watch
-date: 2026.11.15
+date: "2026-11-15"
 description: スマホを新しくしたついでにApple Watch をやめました
 draft: false
 navigation:
