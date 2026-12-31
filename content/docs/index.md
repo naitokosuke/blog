@@ -22,8 +22,8 @@ ni
 # 開発サーバー起動
 nr dev
 
-# 静的サイト生成
-nr generate
+# Cloudflare Workers 向けのビルド
+vp run build:cloudflare
 
 # Lint
 nr lint
