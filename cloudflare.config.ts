@@ -3,6 +3,7 @@ import { bindings, defineConfig } from "cf/config";
 export default defineConfig({
   worker: {
     name: "blog",
+    domains: ["blog.naito.dev"],
     workersDev: true,
     previewUrls: true,
     compatibilityDate: "2026-12-01",
