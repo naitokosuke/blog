@@ -75,13 +75,13 @@ const device = (id: string, density: number, block: number) => ({
 type Block = ReturnType<typeof css>;
 
 const withSoft = (f: Block) => [
-  { ...f, soft: false, mix: tuning.softMix },
-  { ...f, id: `${f.id}-soft`, soft: true, mix: tuning.softMix },
+  { ...f, soft: false },
+  { ...f, id: `${f.id}-soft`, soft: true },
 ];
 
 // Every stage a block skips hands on its input by name rather than through
 // an empty primitive: WebKit's scroll slows with each primitive it runs
-const named = (f: Block & { soft: boolean; mix: number }) => {
+const named = (f: Block & { soft: boolean }) => {
   const tiles = f.cells.length ? "rows" : "tiled";
   const grid = f.middle ? "grid" : tiles;
   const sample = f.sampleDilate ? "sample" : "kept";
@@ -92,10 +92,9 @@ const named = (f: Block & { soft: boolean; mix: number }) => {
 };
 
 const filters = [
-  { ...css("pixel-title", tuning.wide.title), soft: false, mix: tuning.softMix },
+  { ...css("pixel-title", tuning.wide.title), soft: false },
   ...withSoft(css("pixel-text", tuning.wide.text)),
-  { ...css("pixel-embedded-soft", tuning.wide.text), soft: true, mix: tuning.embeddedMix },
-  { ...css("pixel-phone-title", tuning.phone.title), soft: false, mix: tuning.softMix },
+  { ...css("pixel-phone-title", tuning.phone.title), soft: false },
   ...Object.entries(tuning.phone.text).flatMap(([density, block]) =>
     withSoft(device(`pixel-phone-x${density}`, Number(density), block)),
   ),
@@ -161,8 +160,8 @@ const filters = [
         v-if="f.soft"
         :in="f.coarse"
         in2="SourceGraphic"
-        :k2="f.mix"
-        :k3="1 - f.mix"
+        :k2="tuning.softMix"
+        :k3="1 - tuning.softMix"
         operator="arithmetic"
         result="mixed"
       />
