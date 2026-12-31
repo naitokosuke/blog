@@ -6,12 +6,15 @@ const ogBackgroundHash = createHash("sha256")
   .digest("hex")
   .slice(0, 8);
 
+const onCloudflare = process.env.NITRO_PRESET === "cloudflare_module";
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
     "./modules/content-assets.ts",
     "./modules/glsl-minify.ts",
     "./modules/font-subset.ts",
+    "./modules/cloudflare-build-output.ts",
     "@nuxt/content",
     "@nuxt/fonts",
     "@nuxt/hints",
@@ -63,10 +66,9 @@ export default defineNuxtConfig({
     persistOnLoad: false,
   },
   content: {
-    database: {
-      type: "postgresql",
-      url: process.env.POSTGRES_URL || "",
-    },
+    database: onCloudflare
+      ? { type: "d1", bindingName: "DB" }
+      : { type: "postgresql", url: process.env.POSTGRES_URL || "" },
     experimental: {
       sqliteConnector: "native",
     },
@@ -89,13 +91,15 @@ export default defineNuxtConfig({
     },
   },
 
-  compatibilityDate: "2024-09-19",
+  compatibilityDate: onCloudflare ? "2026-12-01" : "2024-09-19",
 
   nitro: {
+    ...(onCloudflare ? { cloudflare: { deployConfig: false, nodeCompat: true } } : {}),
     prerender: {
       routes: ["/", "/feed.xml"],
       crawlLinks: true,
       failOnError: false,
+      ...(onCloudflare ? { autoSubfolderIndex: false } : {}),
     },
   },
   vite: {

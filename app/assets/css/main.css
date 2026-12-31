@@ -67,7 +67,7 @@
   --text-body: 1.1875rem;
   --text-h3: 1.5rem;
   --text-h2: 2rem;
-  --text-entry: 1.875rem;
+  --text-entry: 1.5rem;
   --text-title: 3rem;
 
   /* The single reading column. Header, index, article and footer all share
@@ -524,24 +524,6 @@ nuxt-studio {
   z-index: 9999 !important;
 }
 
-/* The reach of sight. A block of text is clear while it is near the middle of
-   the screen and sinks into the fog (or the dark) as it moves toward the
-   edges, softening as it goes: the radius a flashlight or the fog allows.
-   Only opacity and a touch of blur move, and only on the words; the world
-   behind them is untouched. */
-@keyframes sight {
-  from,
-  to {
-    opacity: 0.18;
-    filter: blur(1.5px);
-  }
-  22%,
-  80% {
-    opacity: 1;
-    filter: none;
-  }
-}
-
 /* Every page arrives the way a Silent Hill scene does: up out of black. It
    starts just above zero, which looks the same: Chrome skips anything painted
    at opacity 0 as a Largest Contentful Paint, and the fade then runs without
@@ -558,13 +540,6 @@ nuxt-studio {
      containing block of the fixed contents and carry them off with the page */
   main > * {
     animation: arrive 1.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  }
-
-  @supports (animation-timeline: view()) {
-    :is(.index li, .article-end nav a) {
-      animation: sight linear both;
-      animation-timeline: view();
-    }
   }
 }
 
@@ -603,7 +578,7 @@ nuxt-studio {
     --pixel-soft: url("#pixel-phone-x3-soft");
   }
 
-  :is(.index .title, .article-end nav .title, header .logo) {
+  header .logo {
     filter: var(--pixel);
   }
 

@@ -265,31 +265,21 @@ defineOgImage("DefaultTakumi", {
       font-size: var(--text-meta);
       line-height: 1.375rem;
       color: var(--color-text-secondary);
-      /* Only the section you are in is clear; the rest of the way lies in
-         the murk, the near rooms less deep in it than the far ones */
-      opacity: 0.4;
       transition:
-        opacity 0.8s,
         color 0.8s,
         text-shadow 0.8s;
 
       &:hover {
-        opacity: 1;
+        color: var(--color-text);
       }
 
       &[aria-current] {
-        opacity: 1;
         color: var(--color-text);
         text-shadow:
           var(--dot-drop),
           0 0 0.35em var(--color-bg),
           0 0 0.8em var(--glow);
       }
-    }
-
-    li:has(+ li > [aria-current]) a,
-    li:has(> [aria-current]) + li a {
-      opacity: 0.7;
     }
   }
 }
@@ -339,22 +329,17 @@ defineOgImage("DefaultTakumi", {
     }
 
     .title {
-      font-size: var(--text-h2);
-      line-height: 1.35;
-      letter-spacing: 0.03em;
-      font-feature-settings: "palt";
+      font-family: var(--font-dot-12);
+      font-size: var(--text-entry);
+      line-height: 2.25rem;
+      letter-spacing: 0;
+      text-shadow: calc(1em / 12) calc(1em / 12) 0 var(--dot-shade);
       text-wrap: balance;
       transition: color 0.25s;
     }
 
     &:hover .title {
       color: var(--color-accent-hover);
-    }
-  }
-
-  @media (width <= 768px) {
-    nav a .title {
-      font-size: 1.4375rem;
     }
   }
 }
