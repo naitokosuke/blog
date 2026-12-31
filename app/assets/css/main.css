@@ -616,6 +616,11 @@ header {
   text-shadow: none;
 }
 
+:root[data-embedded]:not(.no-pixel) {
+  --pixel: url("#pixel-text");
+  --pixel-soft: url("#pixel-embedded-soft");
+}
+
 .dark:not(.no-pixel) {
   --drop: 0 0 0 transparent;
 
