@@ -5,6 +5,7 @@ import { useColorMode } from "#imports";
 const colorMode = useColorMode();
 
 const isDark = computed(() => colorMode.value === "dark");
+const embedded = import.meta.client && window.self !== window.top;
 
 function toggleTheme(): void {
   colorMode.preference = isDark.value ? "light" : "dark";
@@ -14,6 +15,7 @@ function toggleTheme(): void {
 <template>
   <ClientOnly>
     <button
+      v-if="!embedded"
       type="button"
       :aria-label="
         isDark ? '表の世界（ライトモード）に切り替える' : '裏の世界（ダークモード）に切り替える'
