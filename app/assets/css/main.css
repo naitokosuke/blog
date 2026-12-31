@@ -612,3 +612,9 @@ nuxt-studio {
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --dot-drop: var(--drop);
 }
+
+@media (height <= 480px) {
+  :root[data-embedded] {
+    --header-height: 44px;
+  }
+}

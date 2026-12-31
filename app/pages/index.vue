@@ -242,4 +242,30 @@ time {
     margin-bottom: 0;
   }
 }
+
+@media (height <= 480px) {
+  :root[data-embedded] .index {
+    padding-block-start: 0.25rem;
+  }
+
+  :root[data-embedded] section:first-of-type {
+    margin-block-start: 0.25rem;
+  }
+
+  :root[data-embedded] .year {
+    margin-bottom: 0.25rem;
+  }
+
+  :root[data-embedded] ol {
+    gap: 0.25rem;
+  }
+
+  :root[data-embedded] a {
+    gap: 0.125rem;
+  }
+
+  :root[data-embedded] time {
+    margin-bottom: 0;
+  }
+}
 </style>
