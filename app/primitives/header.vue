@@ -57,21 +57,12 @@ const isLight = computed(() => colorMode.value === "light");
 </template>
 
 <style scoped>
-/* Mostly opaque, with the wall (or the fog) showing faintly through so the
-   header belongs to the same world as the page instead of being cut off
-   from it. The blur keeps text scrolling underneath from reading through.
-   It sits above the fog canvas (z-index 100), so the fog is seen through it
-   rather than painted over it. */
 header {
   position: sticky;
   top: 0;
   z-index: var(--z-header);
   height: var(--header-height);
-  /* The dark wall is dim to begin with, so 裏 can let more of it through */
-  --veil: 94%;
-  background-color: color-mix(in oklab, var(--color-bg) var(--veil), transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background-color: var(--color-bg);
 
   nav {
     display: grid;
@@ -178,11 +169,5 @@ header {
       }
     }
   }
-}
-
-/* The whole selector sits inside :global() - Vue drops whatever follows a
-   partial `:global(.dark)` */
-:global(.dark header) {
-  --veil: 90%;
 }
 </style>
