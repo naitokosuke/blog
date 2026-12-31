@@ -11,6 +11,7 @@ const SOURCE_DIR = join(ROOT, "scripts/shinonome");
 const FACES = [
   { dots: 16, kanji: "shnmk16min.bdf", latin: "shnm8x16a.bdf" },
   { dots: 14, kanji: "shnmk14min.bdf", latin: "shnm7x14a.bdf" },
+  { dots: 12, kanji: "shnmk12min.bdf", latin: "shnm6x12a.bdf" },
 ];
 const DESCENT_DOTS = 2;
 const SPACE_DOTS = 4;

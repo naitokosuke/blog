@@ -54,17 +54,21 @@
      OS chrome. Kept as its own token so the menu layer can be told apart. */
   --font-ui: "Shinonome 14", var(--font-sans);
   --font-dot: "Shinonome 16", var(--font-sans);
+  --font-dot-12: "Shinonome 12", var(--font-sans);
+  --font-h2: var(--font-dot);
+  --dots-h2: 16;
   --dot-drop: 0 0 0 transparent;
+  --dot-shade: transparent;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   /* Type scale. One weight, so each step is at least ~1.25x the one below. */
   --text-meta: 0.875rem;
   --text-small: 0.875rem;
   --text-body: 1.1875rem;
-  --text-h3: 1.4375rem;
-  --text-h2: 1.875rem;
+  --text-h3: 1.5rem;
+  --text-h2: 2rem;
   --text-entry: 1.875rem;
-  --text-title: clamp(2.25rem, 1.3rem + 3.2vw, 3.75rem);
+  --text-title: 3rem;
 
   /* The single reading column. Header, index, article and footer all share
      its left edge so the page does not shift between routes. */
@@ -100,6 +104,7 @@
   --glow: color-mix(in oklab, #f3dcb8 38%, transparent);
   --drop: 0.06em 0.07em 0.02em rgb(0 0 0 / 0.92);
   --dot-drop: 0.0625rem 0.0625rem 0 #000;
+  --dot-shade: #000;
 }
 
 /* Reset */
@@ -269,37 +274,39 @@ img {
   }
 
   :is(h1, h2, h3, h4) {
-    font-family: var(--font-sans);
-    text-shadow: var(--drop);
-    line-height: 1.45;
-    letter-spacing: 0.04em;
-    font-feature-settings: "palt";
+    --dots: 16;
+    text-shadow: calc(1em / var(--dots)) calc(1em / var(--dots)) 0 var(--dot-shade);
+    line-height: calc(1em + 0.75rem);
     text-wrap: balance;
     word-break: auto-phrase;
     scroll-margin-top: calc(var(--header-height) + 1rem);
   }
 
-  h1 {
+  :is(h1, h2) {
+    --dots: var(--dots-h2);
+    font-family: var(--font-h2);
     font-size: var(--text-h2);
+  }
+
+  h1 {
     margin-block: 0 1.5rem;
   }
 
   /* A section opens with space, not a line: a wide gap above and a large
      step in size is all it takes to start something new */
   h2 {
-    font-size: var(--text-h2);
     margin-block: 4.5rem 1.25rem;
   }
 
   h3 {
+    --dots: 12;
+    font-family: var(--font-dot-12);
     font-size: var(--text-h3);
     margin-block: 3.5rem 1rem;
   }
 
   h4 {
-    font-size: var(--text-body);
-    letter-spacing: 0.08em;
-    color: var(--color-text-secondary);
+    font-size: 1rem;
     margin-block: 2.5rem 0.5rem;
   }
 
@@ -464,22 +471,12 @@ img {
   }
 
   @media (width <= 768px) {
-    h1,
-    h2 {
-      font-size: 1.5rem;
-    }
-
     h2 {
       margin-top: 4rem;
     }
 
     h3 {
-      font-size: 1.25rem;
       margin-top: 2.75rem;
-    }
-
-    h4 {
-      font-size: 1.0625rem;
     }
 
     table {
@@ -497,6 +494,10 @@ img {
 @media (width <= 768px) {
   :root {
     --gutter: 1.25rem;
+    --text-title: 2rem;
+    --text-h2: 1.75rem;
+    --font-h2: var(--font-ui);
+    --dots-h2: 14;
   }
 
   body {
@@ -592,15 +593,7 @@ nuxt-studio {
     --pixel-soft: url("#pixel-phone-x3-soft");
   }
 
-  .hero h1 {
-    filter: var(--pixel-title);
-  }
-
   :is(.index .title, .article-end nav .title, header .logo) {
-    filter: var(--pixel);
-  }
-
-  .prose > div > :is(h1, h2, h3, h4) {
     filter: var(--pixel);
   }
 
@@ -612,6 +605,8 @@ nuxt-studio {
 .no-pixel {
   --font-dot: var(--font-sans);
   --font-ui: var(--font-sans);
+  --font-dot-12: var(--font-sans);
+  --font-h2: var(--font-sans);
   --dot-drop: var(--drop);
 }
 
