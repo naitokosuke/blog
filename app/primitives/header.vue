@@ -87,8 +87,10 @@ header {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    font-size: 1.0625rem;
-    letter-spacing: 0.08em;
+    font-family: var(--font-dot);
+    font-size: 1rem;
+    letter-spacing: 0;
+    text-shadow: var(--dot-drop);
     color: var(--color-text);
 
     &:hover {
@@ -101,6 +103,11 @@ header {
     grid-auto-flow: column;
     align-items: center;
     gap: 0.25rem;
+
+    @media (width < 360px) {
+      gap: 0;
+    }
+
     /* Pull the last button's padding out so its glyph sits on the column edge */
     margin-inline-end: -10px;
 
@@ -123,6 +130,10 @@ header {
         background-color: var(--color-bg-secondary);
         color: var(--color-text);
       }
+
+      @media (width < 360px) {
+        width: 34px;
+      }
     }
 
     /* The hint is the button's own aria-label, surfacing faintly beneath it
@@ -141,10 +152,11 @@ header {
         background-color: color-mix(in oklab, var(--color-bg) 82%, transparent);
         backdrop-filter: blur(8px);
         color: var(--color-text-secondary);
-        font-family: "Zen Old Mincho", ui-serif, serif;
-        font-size: 0.75rem;
-        font-weight: 400;
-        letter-spacing: 0.06em;
+        font-family: var(--font-ui);
+        font-size: var(--text-small);
+        line-height: 1.5rem;
+        letter-spacing: 0;
+        text-shadow: var(--dot-drop);
         white-space: nowrap;
         pointer-events: none;
         opacity: 0;
