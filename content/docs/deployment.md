@@ -4,82 +4,73 @@
 
 ## Hosting
 
-Cloudflare Workers (Static Assets) でホスティング。
-カスタムドメイン: `blog.naito.dev`
+Cloudflare Workers でホスティングしている (Worker の名前は `blog`)。
+カスタムドメインは `blog.naito.dev` で、確認用に `https://blog.naitokosuke.workers.dev` も残している。
 
-## CI/CD Pipeline
+ページは事前レンダリングした静的アセットとして配信し、次のものだけ Worker が実行時に応答する。
 
-GitHub Actions でデプロイを自動化。`main` ブランチへの push でトリガー。
-
-```yaml
-# .github/workflows/deploy.yml
-name: Deploy to Cloudflare Workers
-
-on:
-  push:
-    branches: [main]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 26
-      - run: pnpm install
-      - run: pnpm generate
-      - uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
-```
+- `/api/ogp` (リンクカードの情報取得)
+- Nuxt Studio のルート (`/_studio`、`/__nuxt_studio/**`)
+- Nuxt Content の実行時クエリ (`/__nuxt_content/**`)
 
 ## Build Commands
 
 ```bash
 # 開発サーバー
-nr dev
+vp run dev
 
-# 静的サイト生成
-nr generate
+# Cloudflare Workers 向けのビルド
+vp run build:cloudflare
 
-# プレビュー
-nr preview
+# そのビルドをデプロイ
+vp run deploy:cloudflare
 ```
 
-## Environment
+`build:cloudflare` は `NITRO_PRESET=cloudflare_module` で `cf build` を実行する。
+このときだけ Nitro の `cloudflare_module` プリセット、`modules/cloudflare-build-output.ts`、Nuxt Content の D1 設定が有効になる。
 
-### Required Secrets
+## Configuration
 
-| 名前                    | 説明                     |
-| ----------------------- | ------------------------ |
-| `CLOUDFLARE_API_TOKEN`  | Cloudflare API トークン  |
-| `CLOUDFLARE_ACCOUNT_ID` | Cloudflare アカウント ID |
+Worker の設定は `cloudflare.config.ts` にあり、`cf` CLI が読む (Wrangler の設定ファイルは置かない)。
 
-## Wrangler Configuration
+| 項目         | 内容                                     |
+| ------------ | ---------------------------------------- |
+| `domains`    | `blog.naito.dev`                         |
+| `env.ASSETS` | 事前レンダリングしたページと静的ファイル |
+| `env.DB`     | D1 データベース `blog` (Nuxt Content 用) |
+| `entrypoint` | `.output/server/index.mjs`               |
 
-```toml
-# wrangler.toml
-name = "blog"
-compatibility_date = "2024-09-19"
+D1 には手で何も入れない。Nuxt Content が最初のクエリのときにビルド時のダンプから中身を作り直す。
 
-[assets]
-directory = ".output/public"
-html_handling = "drop-trailing-slash"
+## CI/CD Pipeline
 
-[[routes]]
-pattern = "blog.naito.dev"
-custom_domain = true
-```
+`main` への push で公開される。
+
+- GitHub Actions の `deploy` ジョブ (`.github/workflows/deploy.yml`) が Cloudflare 向けにビルドする。プルリクエストではこのビルドが通ることだけを確かめる
+- `main` への push のときは、ビルドが通ったあとに Workers Builds のデプロイフックを呼ぶ
+- Workers Builds が `pnpm run build:cloudflare` と `pnpm run deploy:cloudflare` を実行して公開する
+
+プルリクエストごとのプレビューは作らない。
+
+## Secrets
+
+| 場所           | 名前                                    | 説明                                  |
+| -------------- | --------------------------------------- | ------------------------------------- |
+| GitHub Actions | `CLOUDFLARE_DEPLOY_HOOK`                | Workers Builds のデプロイフックの URL |
+| Worker         | `NUXT_STUDIO_AUTH_GITHUB_CLIENT_ID`     | Nuxt Studio の GitHub OAuth アプリ    |
+| Worker         | `NUXT_STUDIO_AUTH_GITHUB_CLIENT_SECRET` | 同上                                  |
+
+Worker のシークレットは `cf workers secrets update <名前> --worker blog` で設定する。
+
+## Vercel
+
+以前は Vercel で公開していた。Vercel のプロジェクトは残してあり、`vercel.json` で Git からのビルドを止めている。
 
 ## Post-Deployment
 
-デプロイ後の確認事項:
+デプロイ後の確認事項。
 
-1. サイトが正常に表示されるか
-2. OG 画像が生成されているか
-3. sitemap.xml が存在するか
-4. robots.txt が正しいか
+- サイトが正常に表示されるか
+- OG 画像が生成されているか
+- `sitemap.xml` と `feed.xml` が存在するか
+- `robots.txt` が正しいか

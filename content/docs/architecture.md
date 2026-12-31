@@ -8,7 +8,7 @@
 | ------------------ | ----------------------- |
 | Nuxt 4             | フレームワーク          |
 | Nuxt Content v3    | Markdown コンテンツ管理 |
-| Cloudflare Workers | ホスティング (Static)   |
+| Cloudflare Workers | ホスティング            |
 | Valibot            | スキーマバリデーション  |
 | oxlint + ESLint    | Lint                    |
 
@@ -97,7 +97,7 @@ components: {
 
 ### Static Generation
 
-`nuxt generate` で完全な静的サイトを生成。Cloudflare Workers で配信。
+ページはビルド時に事前レンダリングし、Cloudflare Workers の静的アセットとして配信する。リンクカードの API と Nuxt Studio だけ Worker が実行時に応答する。
 
 ### Markdown Rendering
 

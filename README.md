@@ -2,8 +2,8 @@
 
 This is a **personal blog** built with Nuxt Content.
 
-It uses **Nuxt SSG (Static Site Generation) only** and is designed to be deployed as-is to static hosting services such as Cloudflare Pages, Netlify, or Vercel.
+Pages are prerendered and served from Cloudflare Workers at blog.naito.dev. A push to `main` deploys it; see `content/docs/deployment.md`.
 
 - Articles are managed in Markdown
 - Git-based workflow
-- Nuxt Studio may be added in the future
+- Nuxt Studio edits posts in production
