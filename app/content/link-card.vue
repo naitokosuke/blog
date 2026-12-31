@@ -96,15 +96,12 @@ const domain = computed(() => {
    its OG image is pulled into the ink and rust of the current world and only
    warms on hover or focus. */
 .card {
-  font-family: var(--font-sans);
-  text-shadow: var(--drop);
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 1.25rem;
   align-items: center;
   margin-block: 2.5rem;
   text-decoration: none;
-  letter-spacing: 0.03em;
   color: var(--color-text);
 
   &:is(:hover, :focus-visible) strong {
@@ -130,7 +127,7 @@ const domain = computed(() => {
     /* A card title, not prose emphasis: no highlighter wash */
     background-image: none;
     font-size: 1rem;
-    line-height: 1.6;
+    line-height: 1.5rem;
     transition: color 0.2s;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -140,8 +137,9 @@ const domain = computed(() => {
   }
 
   p {
-    font-size: 0.8125rem;
-    line-height: 1.6;
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    line-height: 1.5rem;
     margin: 0;
     color: var(--color-text-secondary);
     display: -webkit-box;
@@ -156,8 +154,9 @@ const domain = computed(() => {
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.25rem;
-    font-size: 0.8125rem;
-    letter-spacing: 0.08em;
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    line-height: 1.5rem;
     color: var(--color-text-secondary);
 
     img {
