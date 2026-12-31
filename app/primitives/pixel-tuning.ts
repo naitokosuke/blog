@@ -5,6 +5,7 @@ export const tuning = {
   // How much of the coarse picture a -soft text filter shows over the sharp
   // text, 0 to 1
   softMix: 0.7,
+  embeddedMix: 0.5,
   spread: 0.3,
   edge: "0 0.3 0.8 1 1",
   // Text on wide screens, in CSS pixels
