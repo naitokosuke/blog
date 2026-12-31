@@ -339,22 +339,17 @@ defineOgImage("DefaultTakumi", {
     }
 
     .title {
-      font-size: var(--text-h2);
-      line-height: 1.35;
-      letter-spacing: 0.03em;
-      font-feature-settings: "palt";
+      font-family: var(--font-dot-12);
+      font-size: var(--text-entry);
+      line-height: 2.25rem;
+      letter-spacing: 0;
+      text-shadow: calc(1em / 12) calc(1em / 12) 0 var(--dot-shade);
       text-wrap: balance;
       transition: color 0.25s;
     }
 
     &:hover .title {
       color: var(--color-accent-hover);
-    }
-  }
-
-  @media (width <= 768px) {
-    nav a .title {
-      font-size: 1.4375rem;
     }
   }
 }
