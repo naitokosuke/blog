@@ -51,6 +51,8 @@ const css = (id: string, size: number) => ({
   tile: size,
   cells: [] as number[],
   middle: half(size),
+  spread: size * tuning.spread,
+  shade: size,
   sampleDilate: true,
   radius: half(size),
   copy: size % 2 === 0,
@@ -63,6 +65,8 @@ const device = (id: string, density: number, block: number) => ({
   tile: block,
   cells: Array.from({ length: density - 1 }, (_, i) => ((i + 1) * block) / density),
   middle: 0,
+  spread: (block / density) * tuning.spread,
+  shade: block / density,
   sampleDilate: false,
   radius: Math.ceil(half(block) / density),
   copy: false,
@@ -83,7 +87,8 @@ const named = (f: Block & { soft: boolean }) => {
   const sample = f.sampleDilate ? "sample" : "kept";
   const grown = f.radius ? "grown" : sample;
   const coarse = f.copy ? "coarse" : grown;
-  return { ...f, tiles, grid, sample, grown, coarse };
+  const drawn = f.soft ? "mixed" : coarse;
+  return { ...f, tiles, grid, sample, grown, coarse, drawn };
 };
 
 const filters = [
@@ -108,6 +113,7 @@ const filters = [
       x="0"
       y="0"
     >
+      <feGaussianBlur in="SourceGraphic" result="mean" :stdDeviation="f.spread" />
       <!-- grid -->
       <feFlood :height="f.cell" :width="f.cell" />
       <feComposite :height="f.tile" :width="f.tile" />
@@ -126,7 +132,7 @@ const filters = [
       </template>
       <feOffset v-if="f.middle" :dx="f.middle" :dy="f.middle" :in="f.tiles" result="grid" />
       <!-- sample -->
-      <feComposite in="SourceGraphic" :in2="f.grid" operator="in" result="kept" />
+      <feComposite in="mean" :in2="f.grid" operator="in" result="kept" />
       <template v-if="f.sampleDilate">
         <feMorphology in="kept" operator="dilate" radius="1" />
         <feComposite :in2="f.grid" operator="in" result="sample" />
@@ -157,7 +163,12 @@ const filters = [
         :k2="tuning.softMix"
         :k3="1 - tuning.softMix"
         operator="arithmetic"
+        result="mixed"
       />
+      <feComponentTransfer :in="f.drawn">
+        <feFuncA :tableValues="tuning.edge" type="table" />
+      </feComponentTransfer>
+      <feDropShadow class="shade" :dx="f.shade" :dy="f.shade" stdDeviation="0" />
     </filter>
   </svg>
 </template>
@@ -169,5 +180,9 @@ const filters = [
   width: 0;
   height: 0;
   overflow: hidden;
+}
+
+.shade {
+  flood-color: var(--pixel-shade);
 }
 </style>
