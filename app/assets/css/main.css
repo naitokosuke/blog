@@ -281,6 +281,13 @@ img {
     scroll-margin-top: calc(var(--header-height) + 1rem);
   }
 
+  @supports not (word-break: auto-phrase) {
+    :is(h1, h2, h3, h4) {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+  }
+
   :is(h1, h2) {
     --dots: var(--dots-h2);
     font-family: var(--font-h2);

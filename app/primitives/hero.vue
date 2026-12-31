@@ -43,6 +43,10 @@ const { title, date } = defineProps<{
     text-wrap: balance;
     /* Break between phrases, never inside a word (開発環境現 / 状確認) */
     word-break: auto-phrase;
+
+    @supports not (word-break: auto-phrase) {
+      word-break: keep-all;
+    }
   }
 }
 
