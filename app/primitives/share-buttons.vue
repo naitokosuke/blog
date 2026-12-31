@@ -19,7 +19,7 @@ const shareUrl = computed(() => {
 });
 
 const xShareUrl = computed(() => {
-  const text = `『${title}』- blog.naito.dev`;
+  const text = `『${title}』`;
   const params = new URLSearchParams({
     url: shareUrl.value,
     text,
@@ -34,7 +34,7 @@ let resetTimer: ReturnType<typeof setTimeout> | undefined;
 
 async function copyUrl() {
   const run = ++copyRun;
-  const textToCopy = `『${title}』- blog.naito.dev\n${shareUrl.value}`;
+  const textToCopy = `『${title}』\n${shareUrl.value}`;
   await navigator.clipboard.writeText(textToCopy);
   // A later click owns the status line now
   if (run !== copyRun) return;
