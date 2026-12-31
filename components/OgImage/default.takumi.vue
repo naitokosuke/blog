@@ -102,6 +102,28 @@ const layout = computed(() => {
   return fallback;
 });
 
+function pixelate(block: number, bold?: string): string {
+  const middle = (block - 1) / 2;
+  const filter = [
+    '<filter x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">',
+    `<feFlood x="${middle}" y="${middle}" width="1" height="1"/>`,
+    `<feComposite width="${block}" height="${block}"/>`,
+    '<feTile result="grid"/>',
+    bold === undefined
+      ? '<feComposite in="SourceGraphic" in2="grid" operator="in"/>'
+      : `<feMorphology in="SourceGraphic" operator="dilate" radius="${bold}" result="bold"/><feComposite in="bold" in2="grid" operator="in"/>`,
+    `<feMorphology operator="dilate" radius="${middle}"/>`,
+    '<feComponentTransfer><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>',
+    "</filter>",
+  ].join("");
+  return `url("data:image/svg+xml,${encodeURIComponent(filter)}")`;
+}
+
+const titleFilter = computed(() =>
+  layout.value.size >= 100 ? pixelate(5, "0.5 1") : pixelate(3, "0.5 0.5"),
+);
+const footerFilter = pixelate(3, "0.5 1");
+
 const footer = computed(() => {
   if (title === siteName) return description ?? "";
   return title.includes(siteName) ? "" : siteName;
@@ -115,7 +137,7 @@ const footer = computed(() => {
       width: '100%',
       height: '100%',
       position: 'relative',
-      backgroundColor: '#c9c9c5',
+      backgroundColor: '#0d0a09',
     }"
   >
     <img
@@ -139,7 +161,7 @@ const footer = computed(() => {
         width: '100%',
         height: '100%',
         backgroundImage:
-          'radial-gradient(ellipse 95% 90% at 18% 12%, rgba(206, 209, 205, 0.78) 0%, rgba(206, 209, 205, 0.6) 48%, rgba(206, 209, 205, 0) 100%)',
+          'radial-gradient(ellipse 100% 95% at 12% 10%, rgba(13, 10, 9, 0.62) 0%, rgba(13, 10, 9, 0.42) 45%, rgba(13, 10, 9, 0) 100%)',
       }"
     />
 
@@ -150,8 +172,7 @@ const footer = computed(() => {
         left: '0',
         width: '100%',
         height: '100%',
-        backgroundImage:
-          'linear-gradient(to top, rgba(13, 10, 9, 0.56) 0%, rgba(13, 10, 9, 0.3) 14%, rgba(13, 10, 9, 0) 30%)',
+        backgroundImage: 'linear-gradient(to top, rgba(13, 10, 9, 0.5) 0%, rgba(13, 10, 9, 0) 24%)',
       }"
     />
 
@@ -170,6 +191,7 @@ const footer = computed(() => {
         :style="{
           display: 'flex',
           flexDirection: 'column',
+          filter: titleFilter,
         }"
       >
         <div
@@ -179,9 +201,9 @@ const footer = computed(() => {
             fontSize: `${layout.size}px`,
             fontWeight: '400',
             lineHeight: '1.28',
-            letterSpacing: '0.01em',
+            letterSpacing: '0.04em',
             whiteSpace: 'nowrap',
-            color: '#1d1916',
+            color: '#ece2d2',
             fontFamily: 'Tinos, Zen Old Mincho, serif',
           }"
         >
@@ -193,10 +215,11 @@ const footer = computed(() => {
         :style="{
           display: 'flex',
           justifyContent: 'flex-end',
-          fontSize: '36px',
+          filter: footerFilter,
+          fontSize: '52px',
           fontWeight: '400',
           letterSpacing: '0.04em',
-          color: '#e6dccd',
+          color: '#cfc4b4',
           fontFamily: 'Tinos, Zen Old Mincho, serif',
         }"
       >
