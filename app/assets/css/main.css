@@ -531,20 +531,6 @@ nuxt-studio {
   }
 }
 
-/* sight without the blur, for blocks that carry a pixel filter of their own:
-   an animated filter on them, even one a later rule overrides, makes the
-   browser run the pixel filter again every frame of the scroll */
-@keyframes sight-fade {
-  from,
-  to {
-    opacity: 0.18;
-  }
-  22%,
-  80% {
-    opacity: 1;
-  }
-}
-
 /* Every page arrives the way a Silent Hill scene does: up out of black. It
    starts just above zero, which looks the same: Chrome skips anything painted
    at opacity 0 as a Largest Contentful Paint, and the fade then runs without
@@ -564,7 +550,7 @@ nuxt-studio {
   }
 
   @supports (animation-timeline: view()) {
-    :is(.prose > div > *, .index li, .article-end nav a) {
+    :is(.index li, .article-end nav a) {
       animation: sight linear both;
       animation-timeline: view();
     }
@@ -612,13 +598,6 @@ nuxt-studio {
 
   :is(.index h1, .index .year, .index .title, .article-end nav .title, header .logo) {
     filter: var(--pixel);
-  }
-
-  /* So the reading text is coarsened block by block. Those blocks are what
-     the reach-of-sight animation drives; they keep its fade but trade its
-     blur for the coarse steps (see sight-fade). */
-  .prose > div > * {
-    animation-name: sight-fade;
   }
 
   .prose > div > :is(h1, h2, h3, h4) {
