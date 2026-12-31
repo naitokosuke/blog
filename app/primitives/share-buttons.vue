@@ -62,7 +62,10 @@ async function copyUrl() {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 1.5rem;
-  font-size: 0.9375rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  letter-spacing: 0;
+  text-shadow: var(--dot-drop);
 }
 
 a,
@@ -92,7 +95,6 @@ button {
 }
 
 .status {
-  font-size: 0.8125rem;
   color: var(--color-accent-hover);
 }
 </style>

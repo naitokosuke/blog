@@ -91,7 +91,8 @@ defineOgImage("DefaultTakumi", {
 h1 {
   font-family: var(--font-ui);
   font-size: var(--text-small);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.0625rem;
+  text-shadow: var(--dot-drop);
   color: var(--color-text-secondary);
 }
 
@@ -119,8 +120,8 @@ section {
 .year {
   font-family: var(--font-ui);
   font-size: var(--text-meta);
-  letter-spacing: 0.1em;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.0625rem;
+  text-shadow: var(--dot-drop);
   color: var(--color-text-secondary);
   margin-bottom: 0.75rem;
 }
@@ -201,13 +202,20 @@ time {
 
 .description {
   max-width: 38em;
+  font-family: var(--font-ui);
   font-size: var(--text-small);
-  line-height: 1.7;
+  line-height: 1.5rem;
+  letter-spacing: 0;
+  text-shadow: var(--dot-drop);
   color: var(--color-text-secondary);
   transition: color 0.8s;
 }
 
 .empty {
+  font-family: var(--font-dot);
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-shadow: var(--dot-drop);
   color: var(--color-text-secondary);
 }
 

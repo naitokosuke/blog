@@ -52,15 +52,14 @@
   /* Wayfinding (dates, the contents, the site name, the menu) is serif too:
      Silent Hill sets its menus and memos as serif words on darkness, never as
      OS chrome. Kept as its own token so the menu layer can be told apart. */
-  --font-ui: var(--font-sans);
+  --font-ui: "Shinonome 14", var(--font-sans);
   --font-dot: "Shinonome 16", var(--font-sans);
-  --dot: 0.0625em;
-  --dot-drop: none;
+  --dot-drop: 0 0 0 transparent;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   /* Type scale. One weight, so each step is at least ~1.25x the one below. */
   --text-meta: 0.875rem;
-  --text-small: 0.9375rem;
+  --text-small: 0.875rem;
   --text-body: 1.1875rem;
   --text-h3: 1.4375rem;
   --text-h2: 1.875rem;
@@ -100,7 +99,7 @@
   /* In the dark, the bloom is the word's own light: a warm flashlight pale */
   --glow: color-mix(in oklab, #f3dcb8 38%, transparent);
   --drop: 0.06em 0.07em 0.02em rgb(0 0 0 / 0.92);
-  --dot-drop: var(--dot) var(--dot) 0 #000;
+  --dot-drop: 0.0625rem 0.0625rem 0 #000;
 }
 
 /* Reset */
@@ -237,8 +236,9 @@ img {
 .meta {
   font-family: var(--font-ui);
   font-size: var(--text-meta);
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
+  line-height: 1.5rem;
+  letter-spacing: 0;
+  text-shadow: var(--dot-drop);
   color: var(--color-text-secondary);
 }
 
@@ -596,7 +596,7 @@ nuxt-studio {
     filter: var(--pixel-title);
   }
 
-  :is(.index h1, .index .year, .index .title, .article-end nav .title, header .logo) {
+  :is(.index .title, .article-end nav .title, header .logo) {
     filter: var(--pixel);
   }
 
@@ -604,21 +604,14 @@ nuxt-studio {
     filter: var(--pixel);
   }
 
-  :is(
-    .hero .meta,
-    .index :is(.description, .meta, .empty),
-    .contents,
-    .article-end :is(.actions, .meta),
-    .layout > footer,
-    header .actions :is(svg, span),
-    header .actions [aria-label]::after
-  ) {
+  :is(header .actions :is(svg, span), header .actions [aria-label]::after) {
     filter: var(--pixel-soft);
   }
 }
 
 .no-pixel {
   --font-dot: var(--font-sans);
+  --font-ui: var(--font-sans);
   --dot-drop: var(--drop);
 }
 
