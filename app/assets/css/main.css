@@ -42,6 +42,7 @@
      on the picture instead of in it. On the fog's paper a dark word needs no
      shadow; only the dark world carries it. */
   --drop: 0 0 0 transparent;
+  --pixel-shade: transparent;
 
   /* Typography */
   /* Latin and numerals in an old Times, kana and kanji in Mincho: how the
@@ -97,6 +98,7 @@
   /* In the dark, the bloom is the word's own light: a warm flashlight pale */
   --glow: color-mix(in oklab, #f3dcb8 38%, transparent);
   --drop: 0.06em 0.07em 0.02em rgb(0 0 0 / 0.92);
+  --pixel-shade: #101010;
 }
 
 /* Reset */
@@ -612,6 +614,41 @@ nuxt-studio {
 header {
   font-family: "Zen Old Mincho", ui-serif, serif;
   text-shadow: none;
+}
+
+.dark:not(.no-pixel) {
+  --drop: 0 0 0 transparent;
+
+  :is(.hero h1, .prose :is(p, li, h1, h2, h3, h4)) {
+    --lit: #f4ecdf;
+    --dim: #a0978b;
+    background: linear-gradient(
+        var(--dim) calc(50% - 0.5em),
+        var(--lit) 50%,
+        var(--dim) calc(50% + 0.5em)
+      )
+      0 0 / 100% 1lh;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    :is(a, code, strong, b, mark, kbd) {
+      -webkit-text-fill-color: currentcolor;
+    }
+  }
+
+  .prose :is(h1, h2, h3, h4) a {
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero h1 {
+    --lit: #fff6e8;
+    --dim: #8f877c;
+  }
+
+  ::selection {
+    -webkit-text-fill-color: var(--color-text);
+  }
 }
 
 @media (height <= 480px) {
