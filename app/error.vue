@@ -54,11 +54,10 @@ function goHome(): void {
   }
 
   h1 {
-    font-family: var(--font-dot);
     font-size: var(--text-title);
-    line-height: calc(1em + 1rem);
-    letter-spacing: 0;
-    text-shadow: 0.0625em 0.0625em 0 var(--dot-shade);
+    line-height: 1.3;
+    letter-spacing: 0.03em;
+    font-feature-settings: "palt";
     overflow-wrap: anywhere;
     text-wrap: balance;
   }

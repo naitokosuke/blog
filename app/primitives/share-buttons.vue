@@ -62,10 +62,7 @@ async function copyUrl() {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 1.5rem;
-  font-family: var(--font-ui);
   font-size: var(--text-small);
-  letter-spacing: 0;
-  text-shadow: var(--dot-drop);
 }
 
 a,
