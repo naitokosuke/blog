@@ -74,7 +74,7 @@ header {
 
   nav {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     max-width: calc(var(--content-width) + var(--gutter) * 2);
     height: 100%;
@@ -84,9 +84,11 @@ header {
 
   .logo {
     justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
+    max-width: 100%;
+    overflow: hidden;
+    line-height: 44px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     font-family: var(--font-dot);
     font-size: 1rem;
     letter-spacing: 0;

@@ -39,6 +39,7 @@ const { title, date } = defineProps<{
     line-height: calc(1em + 1rem);
     letter-spacing: 0;
     text-shadow: 0.0625em 0.0625em 0 var(--dot-shade);
+    overflow-wrap: anywhere;
     text-wrap: balance;
     /* Break between phrases, never inside a word (開発環境現 / 状確認) */
     word-break: auto-phrase;
