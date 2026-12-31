@@ -2,7 +2,7 @@
 title: Recap 2026(Twitter)
 description: AI に開発を任せた 2026 年に、本人は何を考えていたのか。Twitter のポストから振り返る。Claude による代筆。
 date: "2026-12-31"
-draft: true
+draft: false
 tags: ["recap", "twitter"]
 ---
 
