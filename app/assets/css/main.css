@@ -344,12 +344,22 @@ img {
 
   /* Quoted words are set in from the column, as a citation is in print */
   blockquote {
-    margin-block: 2rem;
-    padding-left: 2em;
-    color: var(--color-text-secondary);
+    margin-block: 1.75rem;
+    padding-left: 1em;
 
     p:last-child {
       margin-bottom: 0;
+    }
+
+    p:last-child:has(> a:only-child) {
+      font-family: var(--font-ui);
+      font-size: var(--text-small);
+      line-height: 1.5rem;
+      color: var(--color-text-secondary);
+
+      a {
+        color: inherit;
+      }
     }
   }
 
