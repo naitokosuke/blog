@@ -203,18 +203,17 @@ a {
 }
 
 code {
-  font-family: var(--font-mono);
-  font-size: 0.82em;
+  font-family: inherit;
+  font-size: 1em;
   letter-spacing: 0;
   background-color: var(--color-bg-secondary);
-  padding: 0.15em 0.4em;
-  border-radius: 2px;
+  padding: 0.125em 0.25em;
 }
 
 pre {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  line-height: 1.75;
+  font-family: var(--font-ui);
+  font-size: var(--text-small);
+  line-height: 1.5rem;
   letter-spacing: 0;
   background-color: color-mix(in oklab, var(--color-bg) 70%, var(--color-text) 6%);
   padding: 1.25rem 1.5rem;
@@ -416,7 +415,9 @@ img {
 
   figcaption {
     text-align: center;
-    font-size: 1rem;
+    font-family: var(--font-ui);
+    font-size: var(--text-small);
+    line-height: 1.5rem;
     color: var(--color-text-secondary);
     margin-top: 0.75rem;
   }
@@ -447,14 +448,13 @@ img {
 
   :is(th, td) {
     border-bottom: 1px solid var(--color-rule);
-    padding: 0.6rem 0.75rem;
+    padding: 0.625rem 0.75rem;
     text-align: left;
     vertical-align: top;
   }
 
   th {
     color: var(--color-text-secondary);
-    letter-spacing: 0.1em;
     border-bottom-color: var(--color-text-secondary);
   }
 
