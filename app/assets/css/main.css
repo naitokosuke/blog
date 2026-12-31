@@ -20,7 +20,7 @@
   --color-bg: #f2ede6;
   --color-bg-secondary: color-mix(in oklab, var(--color-text) 6%, transparent);
   --color-text: #1d1916;
-  --color-text-secondary: #685d55;
+  --color-text-secondary: #4f4741;
   --color-rule: color-mix(in oklab, var(--color-text) 16%, transparent);
   --color-border: var(--color-rule);
   --color-accent: var(--color-text);
@@ -94,7 +94,7 @@
 
   /* Text: warm off-white */
   --color-text: #dacfc0;
-  --color-text-secondary: #978b7e;
+  --color-text-secondary: #b8ada0;
 
   /* Blood: subdued dark red, lifted just enough to stay legible on hover */
   --color-accent-hover: #c46a5e;
