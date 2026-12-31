@@ -1,6 +1,13 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { defineOgImage, defineWebPage, defineWebSite, useSchemaOrg, useSeoMeta } from "#imports";
+import {
+  defineOgImage,
+  defineWebPage,
+  defineWebSite,
+  useRuntimeConfig,
+  useSchemaOrg,
+  useSeoMeta,
+} from "#imports";
 import { usePostList } from "~/composables/use-post-list";
 import { formatDate, isoDate } from "~/utils/format-date";
 
@@ -38,6 +45,7 @@ useSchemaOrg([
 defineOgImage("DefaultTakumi", {
   title: "blog.naito.dev",
   description: "ナイトウコウスケのブログ",
+  background: useRuntimeConfig().public.ogBackground,
 });
 </script>
 
