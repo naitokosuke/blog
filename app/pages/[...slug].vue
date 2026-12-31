@@ -7,6 +7,7 @@ import {
   queryCollection,
   useAsyncData,
   useRoute,
+  useRuntimeConfig,
   useSchemaOrg,
   useSeoMeta,
 } from "#imports";
@@ -110,6 +111,7 @@ useSchemaOrg([
 defineOgImage("DefaultTakumi", {
   title: page.value.title,
   description: page.value.description,
+  background: useRuntimeConfig().public.ogBackground,
 });
 </script>
 

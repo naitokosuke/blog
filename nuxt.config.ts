@@ -1,3 +1,11 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+
+const ogBackgroundHash = createHash("sha256")
+  .update(readFileSync(new URL("./public/og-background.png", import.meta.url)))
+  .digest("hex")
+  .slice(0, 8);
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: [
@@ -64,6 +72,9 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
+    public: {
+      ogBackground: `/og-background.png?v=${ogBackgroundHash}`,
+    },
     content: {
       integrityCheck: true,
     },
