@@ -68,8 +68,9 @@ header {
   z-index: var(--z-header);
   height: var(--header-height);
   /* The dark wall is dim to begin with, so 裏 can let more of it through */
-  --veil: 72%;
+  --veil: 94%;
   background-color: color-mix(in oklab, var(--color-bg) var(--veil), transparent);
+  -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 
   nav {
@@ -182,6 +183,6 @@ header {
 /* The whole selector sits inside :global() - Vue drops whatever follows a
    partial `:global(.dark)` */
 :global(.dark header) {
-  --veil: 58%;
+  --veil: 90%;
 }
 </style>
