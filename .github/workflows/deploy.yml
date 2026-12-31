@@ -25,3 +25,9 @@ jobs:
         run: vp run build
         env:
           NITRO_PRESET: cloudflare_module
+
+      - name: Start the Cloudflare build that deploys main
+        if: github.event_name == 'push'
+        run: curl --fail --silent --show-error --request POST "$HOOK" --output /dev/null
+        env:
+          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
