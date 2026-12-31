@@ -102,6 +102,7 @@ const domain = computed(() => {
   align-items: center;
   margin-block: 2.5rem;
   text-decoration: none;
+  letter-spacing: 0.03em;
   color: var(--color-text);
 
   &:is(:hover, :focus-visible) strong {
@@ -127,7 +128,7 @@ const domain = computed(() => {
     /* A card title, not prose emphasis: no highlighter wash */
     background-image: none;
     font-size: 1rem;
-    line-height: 1.5rem;
+    line-height: 1.6;
     transition: color 0.2s;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -137,9 +138,8 @@ const domain = computed(() => {
   }
 
   p {
-    font-family: var(--font-ui);
     font-size: var(--text-small);
-    line-height: 1.5rem;
+    line-height: 1.6;
     margin: 0;
     color: var(--color-text-secondary);
     display: -webkit-box;
@@ -154,9 +154,8 @@ const domain = computed(() => {
     align-items: center;
     gap: 0.5rem;
     margin-top: 0.25rem;
-    font-family: var(--font-ui);
     font-size: var(--text-small);
-    line-height: 1.5rem;
+    letter-spacing: 0.08em;
     color: var(--color-text-secondary);
 
     img {

@@ -52,23 +52,17 @@
   /* Wayfinding (dates, the contents, the site name, the menu) is serif too:
      Silent Hill sets its menus and memos as serif words on darkness, never as
      OS chrome. Kept as its own token so the menu layer can be told apart. */
-  --font-ui: "Shinonome 14", var(--font-sans);
-  --font-dot: "Shinonome 16", var(--font-sans);
-  --font-dot-12: "Shinonome 12", var(--font-sans);
-  --font-h2: var(--font-dot);
-  --dots-h2: 16;
-  --dot-drop: 0 0 0 transparent;
-  --dot-shade: transparent;
-  --font-mono: "Shinonome 14 Mono", var(--font-ui);
+  --font-ui: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   /* Type scale. One weight, so each step is at least ~1.25x the one below. */
   --text-meta: 0.875rem;
-  --text-small: 0.875rem;
+  --text-small: 0.9375rem;
   --text-body: 1.1875rem;
-  --text-h3: 1.5rem;
-  --text-h2: 2rem;
-  --text-entry: 1.5rem;
-  --text-title: 3rem;
+  --text-h3: 1.4375rem;
+  --text-h2: 1.875rem;
+  --text-entry: 1.875rem;
+  --text-title: clamp(2.25rem, 1.3rem + 3.2vw, 3.75rem);
 
   /* The single reading column. Header, index, article and footer all share
      its left edge so the page does not shift between routes. */
@@ -103,8 +97,6 @@
   /* In the dark, the bloom is the word's own light: a warm flashlight pale */
   --glow: color-mix(in oklab, #f3dcb8 38%, transparent);
   --drop: 0.06em 0.07em 0.02em rgb(0 0 0 / 0.92);
-  --dot-drop: 0.0625rem 0.0625rem 0 #000;
-  --dot-shade: #000;
 }
 
 /* Reset */
@@ -208,17 +200,18 @@ a {
 }
 
 code {
-  font-family: inherit;
-  font-size: 1em;
+  font-family: var(--font-mono);
+  font-size: 0.82em;
   letter-spacing: 0;
   background-color: var(--color-bg-secondary);
-  padding: 0.125em 0.25em;
+  padding: 0.15em 0.4em;
+  border-radius: 2px;
 }
 
 pre {
   font-family: var(--font-mono);
-  font-size: var(--text-small);
-  line-height: 1.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.75;
   letter-spacing: 0;
   background-color: color-mix(in oklab, var(--color-bg) 70%, var(--color-text) 6%);
   padding: 1.25rem 1.5rem;
@@ -241,8 +234,8 @@ img {
   font-family: var(--font-ui);
   font-size: var(--text-meta);
   line-height: 1.5rem;
-  letter-spacing: 0;
-  text-shadow: var(--dot-drop);
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
 }
 
@@ -251,13 +244,9 @@ img {
   max-width: var(--content-width);
   margin-inline: auto;
   overflow-wrap: anywhere;
-  font-family: var(--font-dot);
-  font-size: 1rem;
   line-height: 1.875;
-  letter-spacing: 0;
   line-break: strict;
   text-wrap: pretty;
-  text-shadow: var(--dot-drop);
 
   /* ContentRenderer wraps the body in a div, so look one level down too */
   & > :first-child,
@@ -273,9 +262,9 @@ img {
   }
 
   :is(h1, h2, h3, h4) {
-    --dots: 16;
-    text-shadow: calc(1em / var(--dots)) calc(1em / var(--dots)) 0 var(--dot-shade);
-    line-height: calc(1em + 0.75rem);
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+    font-feature-settings: "palt";
     text-wrap: balance;
     word-break: auto-phrase;
     scroll-margin-top: calc(var(--header-height) + 1rem);
@@ -289,8 +278,6 @@ img {
   }
 
   :is(h1, h2) {
-    --dots: var(--dots-h2);
-    font-family: var(--font-h2);
     font-size: var(--text-h2);
   }
 
@@ -305,14 +292,14 @@ img {
   }
 
   h3 {
-    --dots: 12;
-    font-family: var(--font-dot-12);
     font-size: var(--text-h3);
     margin-block: 3.5rem 1rem;
   }
 
   h4 {
-    font-size: 1rem;
+    font-size: var(--text-body);
+    letter-spacing: 0.08em;
+    color: var(--color-text-secondary);
     margin-block: 2.5rem 0.5rem;
   }
 
@@ -459,6 +446,7 @@ img {
     width: 100%;
     border-collapse: collapse;
     margin-block: 2rem;
+    font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
 
@@ -471,6 +459,7 @@ img {
 
   th {
     color: var(--color-text-secondary);
+    letter-spacing: 0.1em;
     border-bottom-color: var(--color-text-secondary);
   }
 
@@ -495,10 +484,8 @@ img {
     }
 
     h3 {
-      --dots: 16;
       margin-top: 2.75rem;
-      font-family: var(--font-dot);
-      font-size: 1rem;
+      font-size: 1.25rem;
 
       &::before {
         display: inline-block;
@@ -525,10 +512,8 @@ img {
 @media (width <= 768px) {
   :root {
     --gutter: 1.25rem;
-    --text-title: 2rem;
     --text-h2: 1.5rem;
-    --font-h2: var(--font-dot-12);
-    --dots-h2: 12;
+    --text-entry: 1.4375rem;
   }
 
   body {
@@ -599,18 +584,34 @@ nuxt-studio {
     --pixel-soft: url("#pixel-phone-x3-soft");
   }
 
-  header .actions svg {
+  .hero h1 {
+    filter: var(--pixel-title);
+  }
+
+  :is(.index .title, .article-end nav .title, header .logo) {
     filter: var(--pixel);
+  }
+
+  .prose > div > * {
+    filter: var(--pixel-soft);
+  }
+
+  :is(
+    .hero .meta,
+    .index :is(h1, .year, .description, .meta, .empty),
+    .contents,
+    .article-end :is(.actions, .meta),
+    .layout > footer,
+    header .actions :is(svg, span),
+    header .actions [aria-label]::after
+  ) {
+    filter: var(--pixel-soft);
   }
 }
 
-.no-pixel {
-  --font-dot: var(--font-sans);
-  --font-ui: var(--font-sans);
-  --font-dot-12: var(--font-sans);
-  --font-h2: var(--font-sans);
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  --dot-drop: var(--drop);
+header {
+  font-family: "Zen Old Mincho", ui-serif, serif;
+  text-shadow: none;
 }
 
 @media (height <= 480px) {

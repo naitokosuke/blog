@@ -133,7 +133,7 @@ async function collectRenderedOwners(record) {
 }
 
 /** Which post (or the chrome) each codepoint comes from. */
-export async function collectOwners() {
+async function collectOwners() {
   const owners = new Map();
   let files = 0;
   const record = (cp, owner) => {

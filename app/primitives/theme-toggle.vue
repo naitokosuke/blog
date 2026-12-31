@@ -31,6 +31,42 @@ function toggleTheme(): void {
 </template>
 
 <style scoped>
+@font-face {
+  font-family: "Noto Serif JP";
+  src:
+    local("Noto Serif JP Regular"),
+    local("Noto Serif JP"),
+    url("/fonts/noto-serif-jp-omote.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+8868;
+}
+
+@font-face {
+  font-family: "Noto Serif JP";
+  src:
+    local("Noto Serif JP Regular"),
+    local("Noto Serif JP"),
+    url("/fonts/noto-serif-jp-ura.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+88CF;
+}
+
+@font-face {
+  font-family: "Noto Serif JP";
+  src:
+    local("Noto Serif JP Regular"),
+    local("Noto Serif JP"),
+    url("/fonts/noto-serif-jp-an.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+6697;
+}
+
 button {
   display: grid;
   place-items: center;
@@ -44,10 +80,9 @@ button {
   transition:
     background-color 0.2s,
     color 0.2s;
-  font-family: var(--font-dot);
-  font-size: 1rem;
-  letter-spacing: 0;
-  text-shadow: var(--dot-drop);
+  font-family: "Noto Serif JP", serif;
+  font-size: 18px;
+  font-weight: 500;
 
   @media (width < 360px) {
     width: 34px;

@@ -81,10 +81,8 @@ header {
     line-height: 44px;
     white-space: nowrap;
     text-overflow: ellipsis;
-    font-family: var(--font-dot);
-    font-size: 1rem;
-    letter-spacing: 0;
-    text-shadow: var(--dot-drop);
+    font-size: 1.0625rem;
+    letter-spacing: 0.08em;
     color: var(--color-text);
 
     &:hover {
@@ -146,11 +144,9 @@ header {
         background-color: color-mix(in oklab, var(--color-bg) 82%, transparent);
         backdrop-filter: blur(8px);
         color: var(--color-text-secondary);
-        font-family: var(--font-ui);
-        font-size: var(--text-small);
+        font-size: 0.75rem;
         line-height: 1.5rem;
-        letter-spacing: 0;
-        text-shadow: var(--dot-drop);
+        letter-spacing: 0.06em;
         white-space: nowrap;
         pointer-events: none;
         opacity: 0;

@@ -91,8 +91,7 @@ defineOgImage("DefaultTakumi", {
 h1 {
   font-family: var(--font-ui);
   font-size: var(--text-small);
-  letter-spacing: 0.0625rem;
-  text-shadow: var(--dot-drop);
+  letter-spacing: 0.08em;
   color: var(--color-text-secondary);
 }
 
@@ -120,8 +119,8 @@ section {
 .year {
   font-family: var(--font-ui);
   font-size: var(--text-meta);
-  letter-spacing: 0.0625rem;
-  text-shadow: var(--dot-drop);
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
   color: var(--color-text-secondary);
   margin-bottom: 0.75rem;
 }
@@ -154,7 +153,7 @@ a {
 
     .title {
       text-shadow:
-        calc(1em / 12) calc(1em / 12) 0 var(--dot-shade),
+        var(--drop),
         0 0 0.6em var(--glow);
     }
 
@@ -190,11 +189,10 @@ time {
 }
 
 .title {
-  font-family: var(--font-dot-12);
   font-size: var(--text-entry);
-  line-height: 2.25rem;
-  letter-spacing: 0;
-  text-shadow: calc(1em / 12) calc(1em / 12) 0 var(--dot-shade);
+  line-height: 1.35;
+  letter-spacing: 0.03em;
+  font-feature-settings: "palt";
   /* Room inside the clipped box for the bloom to spread */
   padding-block: 0.1em;
   transition: text-shadow 0.8s;
@@ -202,20 +200,13 @@ time {
 
 .description {
   max-width: 38em;
-  font-family: var(--font-ui);
   font-size: var(--text-small);
-  line-height: 1.5rem;
-  letter-spacing: 0;
-  text-shadow: var(--dot-drop);
+  line-height: 1.7;
   color: var(--color-text-secondary);
   transition: color 0.8s;
 }
 
 .empty {
-  font-family: var(--font-dot);
-  font-size: 1rem;
-  letter-spacing: 0;
-  text-shadow: var(--dot-drop);
   color: var(--color-text-secondary);
 }
 

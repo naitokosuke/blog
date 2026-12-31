@@ -54,7 +54,7 @@ export default defineNuxtConfig({
   },
   // font-subset.css must stay last: its @font-face rules override the Google
   // subsets @nuxt/fonts injects into main.css, and a later rule wins
-  css: ["~/assets/css/main.css", "~/assets/css/font-bitmap.css", "~/assets/css/font-subset.css"],
+  css: ["~/assets/css/main.css", "~/assets/css/font-subset.css"],
 
   site: {
     url: "https://blog.naito.dev",

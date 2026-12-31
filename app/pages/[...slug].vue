@@ -166,7 +166,6 @@ defineOgImage("DefaultTakumi", {
 <style scoped>
 .contents {
   font-family: var(--font-ui);
-  text-shadow: var(--dot-drop);
   max-width: var(--content-width);
   margin: calc(clamp(3rem, 7vw, 5rem) * -0.5) auto clamp(3rem, 7vw, 4.5rem);
 
@@ -176,7 +175,7 @@ defineOgImage("DefaultTakumi", {
     gap: 0.75rem;
     min-height: 44px;
     font-size: var(--text-small);
-    letter-spacing: 0.0625rem;
+    letter-spacing: 0.08em;
     color: var(--color-text-secondary);
     cursor: pointer;
     list-style: none;
@@ -216,7 +215,7 @@ defineOgImage("DefaultTakumi", {
     display: block;
     padding-block: 0.5rem;
     font-size: var(--text-small);
-    line-height: 1.5rem;
+    line-height: 1.6;
     color: var(--color-text);
 
     &:hover {
@@ -241,7 +240,7 @@ defineOgImage("DefaultTakumi", {
     /* Out here the wall is at full strength, so each line carries a little of
        the page's darkness (or paper) around it to stay legible */
     text-shadow:
-      var(--dot-drop),
+      var(--drop),
       0 0 0.35em var(--color-bg),
       0 0 0.8em var(--color-bg);
 
@@ -263,7 +262,8 @@ defineOgImage("DefaultTakumi", {
     a {
       padding-block: 0.25rem;
       font-size: var(--text-meta);
-      line-height: 1.375rem;
+      line-height: 1.55;
+      letter-spacing: 0.02em;
       color: var(--color-text-secondary);
       transition:
         color 0.8s,
@@ -276,7 +276,7 @@ defineOgImage("DefaultTakumi", {
       &[aria-current] {
         color: var(--color-text);
         text-shadow:
-          var(--dot-drop),
+          var(--drop),
           0 0 0.35em var(--color-bg),
           0 0 0.8em var(--glow);
       }
@@ -303,7 +303,6 @@ defineOgImage("DefaultTakumi", {
     min-height: 44px;
     padding-block: 0.625rem;
     font-size: var(--text-small);
-    text-shadow: var(--dot-drop);
     color: var(--color-text-secondary);
 
     &:hover {
@@ -329,11 +328,10 @@ defineOgImage("DefaultTakumi", {
     }
 
     .title {
-      font-family: var(--font-dot-12);
       font-size: var(--text-entry);
-      line-height: 2.25rem;
-      letter-spacing: 0;
-      text-shadow: calc(1em / 12) calc(1em / 12) 0 var(--dot-shade);
+      line-height: 1.35;
+      letter-spacing: 0.03em;
+      font-feature-settings: "palt";
       text-wrap: balance;
       transition: color 0.25s;
     }

@@ -261,9 +261,6 @@ importers:
       node:
         specifier: runtime:26.15.1
         version: runtime:26.15.1
-      opentype.js:
-        specifier: ^2.0.2
-        version: 2.0.2
       parse5:
         specifier: ^8.1.1
         version: 8.1.1
@@ -300,9 +297,6 @@ importers:
       vize:
         specifier: ^0.935.0
         version: 0.935.0(vue@3.5.47(typescript@7.1.2))
-      wawoff2:
-        specifier: ^2.0.1
-        version: 2.0.1
 
 packages:
 
@@ -5546,10 +5540,6 @@ packages:
     resolution: {integrity: sha512-++Zlftm0kVLPmzC06t6epuWmcRMDbI4z5P3NNX979WA/k23+NtSOynEGzsVfZwguKw2mi5umVgnBlJQMwRz4Pg==}
     engines: {node: '>=20'}
 
-  opentype.js@2.0.2:
-    resolution: {integrity: sha512-LliKRkSHBh8+muxnIv+d+C09WDH8KOJWttdsbRDpekgfSet0KkhbVVFPci+W8D+ijV52VhPvTipL+6FuYL0F+w==}
-    hasBin: true
-
   oxc-parser@0.154.0:
     resolution: {integrity: sha512-Gr/6fkjZwi937c4Tsz8y0iO4U0FLPkZI6JSVucLAIvQyqh379px7RS8ORIc0HOORbFjXZ6zyqWLl53qxhSeofw==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -6855,10 +6845,6 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
-
-  wawoff2@2.0.1:
-    resolution: {integrity: sha512-r0CEmvpH63r4T15ebFqeOjGqU4+EgTx4I510NtK35EMciSdcTxCw3Byy3JnBonz7iyIFZ0AbVo0bbFpEVuhCYA==}
-    hasBin: true
 
   web-namespaces@2.0.1:
     resolution: {integrity: sha512-bKr1DkiNa2krS7qxNtdrtHAmzuYGFQLiQ13TsorsdT6ULTkPLKuu5+GsFpDlg6JFjUTwX2DyhMPG2be8uPrqsQ==}
@@ -12982,8 +12968,6 @@ snapshots:
       powershell-utils: 0.2.1
       wsl-utils: 1.0.0
 
-  opentype.js@2.0.2: {}
-
   oxc-parser@0.154.0:
     dependencies:
       '@oxc-project/types': 0.154.0
@@ -14563,10 +14547,6 @@ snapshots:
       '@vue/shared': 3.5.47
     optionalDependencies:
       typescript: 7.1.2
-
-  wawoff2@2.0.1:
-    dependencies:
-      argparse: 2.0.1
 
   web-namespaces@2.0.1: {}
 
