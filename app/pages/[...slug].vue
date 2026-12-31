@@ -166,6 +166,7 @@ defineOgImage("DefaultTakumi", {
 <style scoped>
 .contents {
   font-family: var(--font-ui);
+  text-shadow: var(--dot-drop);
   max-width: var(--content-width);
   margin: calc(clamp(3rem, 7vw, 5rem) * -0.5) auto clamp(3rem, 7vw, 4.5rem);
 
@@ -175,7 +176,7 @@ defineOgImage("DefaultTakumi", {
     gap: 0.75rem;
     min-height: 44px;
     font-size: var(--text-small);
-    letter-spacing: 0.08em;
+    letter-spacing: 0.0625rem;
     color: var(--color-text-secondary);
     cursor: pointer;
     list-style: none;
@@ -215,7 +216,7 @@ defineOgImage("DefaultTakumi", {
     display: block;
     padding-block: 0.5rem;
     font-size: var(--text-small);
-    line-height: 1.6;
+    line-height: 1.5rem;
     color: var(--color-text);
 
     &:hover {
@@ -240,7 +241,7 @@ defineOgImage("DefaultTakumi", {
     /* Out here the wall is at full strength, so each line carries a little of
        the page's darkness (or paper) around it to stay legible */
     text-shadow:
-      var(--drop),
+      var(--dot-drop),
       0 0 0.35em var(--color-bg),
       0 0 0.8em var(--color-bg);
 
@@ -262,8 +263,7 @@ defineOgImage("DefaultTakumi", {
     a {
       padding-block: 0.25rem;
       font-size: var(--text-meta);
-      line-height: 1.55;
-      letter-spacing: 0.02em;
+      line-height: 1.375rem;
       color: var(--color-text-secondary);
       /* Only the section you are in is clear; the rest of the way lies in
          the murk, the near rooms less deep in it than the far ones */
@@ -281,7 +281,7 @@ defineOgImage("DefaultTakumi", {
         opacity: 1;
         color: var(--color-text);
         text-shadow:
-          var(--drop),
+          var(--dot-drop),
           0 0 0.35em var(--color-bg),
           0 0 0.8em var(--glow);
       }
@@ -313,6 +313,7 @@ defineOgImage("DefaultTakumi", {
     min-height: 44px;
     padding-block: 0.625rem;
     font-size: var(--text-small);
+    text-shadow: var(--dot-drop);
     color: var(--color-text-secondary);
 
     &:hover {

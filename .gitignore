@@ -49,7 +49,7 @@ content/**/.navigation.yml
 app/assets/css/font-subset.css
 public/fonts/zen-old-mincho-*.woff2
 app/assets/css/font-bitmap.css
-public/fonts/shinonome-16.*.woff2
+public/fonts/shinonome-*.woff2
 
 # Written by the Vercel CLI (project link and pulled environment variables)
 .vercel
