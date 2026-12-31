@@ -53,6 +53,9 @@
      Silent Hill sets its menus and memos as serif words on darkness, never as
      OS chrome. Kept as its own token so the menu layer can be told apart. */
   --font-ui: var(--font-sans);
+  --font-dot: "Shinonome 16", var(--font-sans);
+  --dot: 0.0625em;
+  --dot-drop: none;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 
   /* Type scale. One weight, so each step is at least ~1.25x the one below. */
@@ -97,6 +100,7 @@
   /* In the dark, the bloom is the word's own light: a warm flashlight pale */
   --glow: color-mix(in oklab, #f3dcb8 38%, transparent);
   --drop: 0.06em 0.07em 0.02em rgb(0 0 0 / 0.92);
+  --dot-drop: var(--dot) var(--dot) 0 #000;
 }
 
 /* Reset */
@@ -243,6 +247,11 @@ img {
   max-width: var(--content-width);
   margin-inline: auto;
   overflow-wrap: anywhere;
+  font-family: var(--font-dot);
+  font-size: 1rem;
+  line-height: 1.875;
+  letter-spacing: 0;
+  text-shadow: var(--dot-drop);
 
   /* ContentRenderer wraps the body in a div, so look one level down too */
   & > :first-child,
@@ -258,6 +267,8 @@ img {
   }
 
   :is(h1, h2, h3, h4) {
+    font-family: var(--font-sans);
+    text-shadow: var(--drop);
     line-height: 1.45;
     letter-spacing: 0.04em;
     font-feature-settings: "palt";
@@ -396,7 +407,7 @@ img {
 
   figcaption {
     text-align: center;
-    font-size: 0.8125rem;
+    font-size: 1rem;
     color: var(--color-text-secondary);
     margin-top: 0.75rem;
   }
@@ -422,7 +433,6 @@ img {
     width: 100%;
     border-collapse: collapse;
     margin-block: 2rem;
-    font-size: 0.875em;
     font-variant-numeric: tabular-nums;
   }
 
@@ -609,8 +619,11 @@ nuxt-studio {
      the reach-of-sight animation drives; they keep its fade but trade its
      blur for the coarse steps (see sight-fade). */
   .prose > div > * {
-    filter: var(--pixel-soft);
     animation-name: sight-fade;
+  }
+
+  .prose > div > :is(h1, h2, h3, h4) {
+    filter: var(--pixel);
   }
 
   :is(
@@ -624,6 +637,11 @@ nuxt-studio {
   ) {
     filter: var(--pixel-soft);
   }
+}
+
+.no-pixel {
+  --font-dot: var(--font-sans);
+  --dot-drop: var(--drop);
 }
 
 /* The header keeps exactly the look it had before the type work: Zen Old
