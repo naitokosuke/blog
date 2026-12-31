@@ -22,6 +22,8 @@
 .layout {
   display: grid;
   grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   min-height: 100vh;
   /* No z-index here on purpose: a stacking context would trap the sticky
      header below the fog canvas (z-index 100). Without one, the header's own
