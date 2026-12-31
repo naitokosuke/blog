@@ -59,7 +59,7 @@
   --dots-h2: 16;
   --dot-drop: 0 0 0 transparent;
   --dot-shade: transparent;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --font-mono: "Shinonome 14 Mono", var(--font-ui);
 
   /* Type scale. One weight, so each step is at least ~1.25x the one below. */
   --text-meta: 0.875rem;
@@ -216,7 +216,7 @@ code {
 }
 
 pre {
-  font-family: var(--font-ui);
+  font-family: var(--font-mono);
   font-size: var(--text-small);
   line-height: 1.5rem;
   letter-spacing: 0;
@@ -588,5 +588,6 @@ nuxt-studio {
   --font-ui: var(--font-sans);
   --font-dot-12: var(--font-sans);
   --font-h2: var(--font-sans);
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --dot-drop: var(--drop);
 }
