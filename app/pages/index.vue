@@ -154,7 +154,7 @@ a {
 
     .title {
       text-shadow:
-        var(--drop),
+        calc(1em / 12) calc(1em / 12) 0 var(--dot-shade),
         0 0 0.6em var(--glow);
     }
 
@@ -165,8 +165,7 @@ a {
 }
 
 /* Light on one entry, and the rest fall back into the fog or the dark:
-   a flashlight shows you one thing at a time. Set on the children, since
-   the li's own opacity belongs to the reach-of-sight animation. */
+   a flashlight shows you one thing at a time. */
 li > * {
   transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -191,10 +190,11 @@ time {
 }
 
 .title {
+  font-family: var(--font-dot-12);
   font-size: var(--text-entry);
-  line-height: 1.35;
-  letter-spacing: 0.03em;
-  font-feature-settings: "palt";
+  line-height: 2.25rem;
+  letter-spacing: 0;
+  text-shadow: calc(1em / 12) calc(1em / 12) 0 var(--dot-shade);
   /* Room inside the clipped box for the bloom to spread */
   padding-block: 0.1em;
   transition: text-shadow 0.8s;
@@ -240,12 +240,6 @@ time {
   /* Baseline alignment puts the date on the title's first line */
   time {
     margin-bottom: 0;
-  }
-}
-
-@media (width <= 768px) {
-  .title {
-    font-size: 1.4375rem;
   }
 }
 </style>
