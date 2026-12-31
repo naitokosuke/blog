@@ -96,6 +96,8 @@ const domain = computed(() => {
    its OG image is pulled into the ink and rust of the current world and only
    warms on hover or focus. */
 .card {
+  font-family: var(--font-sans);
+  text-shadow: var(--drop);
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 1.25rem;

@@ -26,6 +26,9 @@ export default defineNuxtModule({
     // resolves it, even if the build below ends up replacing it
     await ensureFontSubsetCss();
 
+    const { buildBitmapFont } = await import("../scripts/build-bitmap-font.mjs");
+    await buildBitmapFont((line: string) => logger.info(line));
+
     nuxt.hook("build:before", async () => {
       if (nuxt.options.dev && (await hasFontSubset())) return;
       try {
