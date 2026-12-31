@@ -69,7 +69,7 @@
 
   /* The single reading column. Header, index, article and footer all share
      its left edge so the page does not shift between routes. */
-  --content-width: 720px;
+  --content-width: 40rem;
   --gutter: 1.5rem;
   --header-height: 64px;
 
@@ -251,6 +251,8 @@ img {
   font-size: 1rem;
   line-height: 1.875;
   letter-spacing: 0;
+  line-break: strict;
+  text-wrap: pretty;
   text-shadow: var(--dot-drop);
 
   /* ContentRenderer wraps the body in a div, so look one level down too */
@@ -301,11 +303,8 @@ img {
     margin-block: 2.5rem 0.5rem;
   }
 
-  /* Posts are written a line at a time, so paragraphs sit close: a full line
-     apart cut the text into slips, half a line keeps it a page of prose while
-     each thought still starts on its own line */
   p {
-    margin-bottom: 0.5em;
+    margin-bottom: 0.875em;
   }
 
   /* A paragraph after a list, quote or figure gets a full gap back */
@@ -327,7 +326,7 @@ img {
   }
 
   li {
-    margin-bottom: 0.35em;
+    margin-bottom: 0.375em;
     padding-left: 0.25em;
 
     &::marker {
@@ -335,11 +334,11 @@ img {
     }
 
     & > :is(ul, ol) {
-      margin-block: 0.35em 0;
+      margin-block: 0.375em 0;
     }
 
     & > p {
-      margin-bottom: 0.35em;
+      margin-bottom: 0.375em;
     }
   }
 
