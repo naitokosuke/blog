@@ -9,9 +9,9 @@ import { collectOwners } from "./build-font-subset.mjs";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SOURCE_DIR = join(ROOT, "scripts/shinonome");
 const FACES = [
-  { dots: 16, kanji: "shnmk16min.bdf", latin: "shnm8x16a.bdf" },
-  { dots: 14, kanji: "shnmk14min.bdf", latin: "shnm7x14a.bdf" },
-  { dots: 12, kanji: "shnmk12min.bdf", latin: "shnm6x12a.bdf" },
+  { dots: 16, kanji: "shnmk16min.bdf", latin: "shnm8x16a.bdf", latinGap: 2 },
+  { dots: 14, kanji: "shnmk14min.bdf", latin: "shnm7x14a.bdf", latinGap: 2, mono: true },
+  { dots: 12, kanji: "shnmk12min.bdf", latin: "shnm6x12a.bdf", latinGap: 1 },
 ];
 const DESCENT_DOTS = 2;
 const SPACE_DOTS = 4;
@@ -43,16 +43,17 @@ async function parseBdf(name) {
       glyphs.push(current);
       inBitmap = false;
     } else if (inBitmap) {
-      current.rows.push(line.trim());
+      current.rows.push(
+        [...line.trim()]
+          .map((hex) => Number.parseInt(hex, 16).toString(2).padStart(4, "0"))
+          .join(""),
+      );
     }
   }
   return glyphs;
 }
 
-function rowRuns(row, width) {
-  const bits = [...row]
-    .map((hex) => Number.parseInt(hex, 16).toString(2).padStart(4, "0"))
-    .join("");
+function rowRuns(bits, width) {
   const runs = [];
   let start = -1;
   for (let x = 0; x <= width; x++) {
@@ -89,20 +90,49 @@ function toPath({ rows, width }) {
   return path;
 }
 
+function inkSpan(glyphs) {
+  const columns = glyphs.flatMap((glyph) =>
+    glyph.rows.flatMap((row) => [row.indexOf("1"), row.lastIndexOf("1")]).filter((x) => x >= 0),
+  );
+  return columns.length ? [Math.min(...columns), Math.max(...columns)] : undefined;
+}
+
+function fitted(glyph, span, gap) {
+  if (!span) return glyph;
+  const [from, to] = span;
+  return {
+    ...glyph,
+    width: to - from + 1 + gap,
+    rows: glyph.rows.map((row) => `0${row.slice(from, to + 1)}`),
+  };
+}
+
+const isDigit = (glyph) => glyph.code >= 0x30 && glyph.code <= 0x39;
+
+async function latinGlyphs(face) {
+  const glyphs = (await parseBdf(face.latin)).filter(
+    (glyph) => glyph.code >= 0x20 && glyph.code !== 0x7f,
+  );
+  return new Map(glyphs.map((glyph) => [glyph.code, glyph]));
+}
+
 async function sourceGlyphs(face) {
   const byCodepoint = new Map();
   for (const glyph of await parseBdf(face.kanji)) {
     byCodepoint.set(jisToUnicode(glyph.code), glyph);
   }
-  for (const glyph of await parseBdf(face.latin)) {
-    if (glyph.code >= 0x20 && glyph.code !== 0x7f) byCodepoint.set(glyph.code, glyph);
+  const latin = [...(await latinGlyphs(face)).values()];
+  const digitSpan = inkSpan(latin.filter(isDigit));
+  for (const glyph of latin) {
+    const span = isDigit(glyph) ? digitSpan : inkSpan([glyph]);
+    byCodepoint.set(glyph.code, fitted(glyph, span, face.latinGap));
   }
   byCodepoint.delete(0xfffd);
   byCodepoint.set(0x20, { ...byCodepoint.get(0x20), width: SPACE_DOTS });
   return byCodepoint;
 }
 
-function buildFont(dots, glyphs) {
+function buildFont(family, dots, glyphs) {
   const notdef = new opentype.Glyph({
     name: ".notdef",
     unicode: 0,
@@ -110,7 +140,7 @@ function buildFont(dots, glyphs) {
     path: new opentype.Path(),
   });
   return new opentype.Font({
-    familyName: `Shinonome ${dots}`,
+    familyName: family,
     styleName: "Regular",
     unitsPerEm: dots * UNITS_PER_DOT,
     ascender: (dots - DESCENT_DOTS) * UNITS_PER_DOT,
@@ -144,17 +174,16 @@ export async function buildBitmapFont(log = console.log) {
 
   const rules = [];
   const written = new Set();
-  for (const face of FACES) {
-    const source = await sourceGlyphs(face);
+  const write = async (family, slug, dots, source) => {
     const glyphs = wanted.filter((cp) => source.has(cp)).map((cp) => [cp, source.get(cp)]);
-    const otf = Buffer.from(buildFont(face.dots, glyphs).toArrayBuffer());
+    const otf = Buffer.from(buildFont(family, dots, glyphs).toArrayBuffer());
     const woff2 = Buffer.from(await wawoff2.compress(otf));
     const hash = createHash("sha256").update(JSON.stringify(glyphs)).digest("hex").slice(0, 8);
-    const name = `${FONT_PREFIX}${face.dots}.${hash}.woff2`;
+    const name = `${FONT_PREFIX}${slug}.${hash}.woff2`;
     await writeFile(join(FONT_DIR, name), woff2);
     written.add(name);
     rules.push(`@font-face {
-  font-family: "Shinonome ${face.dots}";
+  font-family: "${family}";
   src: url("/fonts/${name}") format("woff2");
   font-weight: 400;
   font-style: normal;
@@ -162,6 +191,17 @@ export async function buildBitmapFont(log = console.log) {
 }
 `);
     log(`${name} ${glyphs.length} glyphs ${Math.round(woff2.length / 1024)} KB`);
+  };
+  for (const face of FACES) {
+    await write(`Shinonome ${face.dots}`, face.dots, face.dots, await sourceGlyphs(face));
+    if (face.mono) {
+      await write(
+        `Shinonome ${face.dots} Mono`,
+        `${face.dots}-mono`,
+        face.dots,
+        await latinGlyphs(face),
+      );
+    }
   }
   await writeFile(CSS_OUT, rules.join("\n"));
   await removeStaleFonts(written);
