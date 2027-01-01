@@ -564,24 +564,38 @@ nuxt-studio {
    nothing in its place. The header's toggle puts .no-pixel on <html> to draw
    the words plainly again.
 
-   A phone sets smaller type, so there it takes finer steps, the text's cut
-   for the screen's density. The step sizes are set in `tuning` in
+   A phone sets smaller type, so there it takes finer steps. Every filter is
+   cut for the screen's density. The step sizes are set in `tuning` in
    primitives/pixel-tuning.ts; here is only which role takes which filter. */
 :root:not(.no-pixel) {
-  --pixel-title: url("#pixel-title");
-  --pixel: url("#pixel-text");
-  --pixel-soft: url("#pixel-text-soft");
+  --pixel-title: url("#pixel-title-x1");
+  --pixel: url("#pixel-text-x1");
+  --pixel-soft: url("#pixel-text-x1-soft");
+
+  @media (resolution >= 2dppx) {
+    --pixel-title: url("#pixel-title-x2");
+    --pixel: url("#pixel-text-x2");
+    --pixel-soft: url("#pixel-text-x2-soft");
+  }
+
+  @media (resolution >= 2.5dppx) {
+    --pixel-title: url("#pixel-title-x3");
+    --pixel: url("#pixel-text-x3");
+    --pixel-soft: url("#pixel-text-x3-soft");
+  }
 
   @media (width <= 768px) {
-    --pixel-title: url("#pixel-phone-title");
+    --pixel-title: url("#pixel-phone-title-x1");
   }
 
   @media (width <= 768px) and (resolution >= 2dppx) {
+    --pixel-title: url("#pixel-phone-title-x2");
     --pixel: url("#pixel-phone-x2");
     --pixel-soft: url("#pixel-phone-x2-soft");
   }
 
   @media (width <= 768px) and (resolution >= 2.5dppx) {
+    --pixel-title: url("#pixel-phone-title-x3");
     --pixel: url("#pixel-phone-x3");
     --pixel-soft: url("#pixel-phone-x3-soft");
   }

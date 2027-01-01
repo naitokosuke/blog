@@ -7,6 +7,7 @@ export const tuning = {
   softMix: 0.7,
   spread: 0.3,
   edge: "0 0.3 0.8 1 1",
+  edgeByDensity: { 1: "0 0.3 0.8 1 1", 2: "0 0.4 0.95 1 1", 3: "0 0.6 1 1 1" },
   // Text on wide screens, in CSS pixels
   wide: { title: 3, text: 2 },
   phone: {
