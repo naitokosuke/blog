@@ -91,6 +91,10 @@ export default defineNuxtConfig({
     },
   },
 
+  experimental: {
+    entryImportMap: false,
+  },
+
   compatibilityDate: onCloudflare ? "2026-12-01" : "2024-09-19",
 
   nitro: {
