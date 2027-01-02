@@ -672,6 +672,25 @@ header {
     --dim: #8f877c;
   }
 
+  .prose ul > li {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      top: 0.83em;
+      left: -0.95em;
+      width: 0.33em;
+      height: 0.33em;
+      content: "";
+      background: var(--color-text-secondary);
+      border-radius: 50%;
+    }
+  }
+
+  .prose ol > li::marker {
+    text-shadow: 0 0 0 var(--color-text-secondary);
+  }
+
   ::selection {
     -webkit-text-fill-color: var(--color-text);
   }
