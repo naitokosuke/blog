@@ -410,6 +410,7 @@ canvas {
   position: fixed;
   inset: 0;
   z-index: var(--z-fog);
+  background: rgb(0 0 0 / 0.004);
   opacity: v-bind(fogOpacity);
   pointer-events: none;
   touch-action: none;
