@@ -602,14 +602,17 @@ nuxt-studio {
 
   .hero h1 {
     filter: var(--pixel-title);
+    will-change: transform;
   }
 
   :is(.index .title, .article-end nav .title, header .logo) {
     filter: var(--pixel);
+    will-change: transform;
   }
 
   .prose > div > * {
     filter: var(--pixel-soft);
+    will-change: transform;
   }
 
   :is(
@@ -622,6 +625,7 @@ nuxt-studio {
     header .actions [aria-label]::after
   ) {
     filter: var(--pixel-soft);
+    will-change: transform;
   }
 }
 
